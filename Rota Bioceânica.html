@@ -1,0 +1,908 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rota Bioceânica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#07131D; --surface:#0E1F2C; --surface-2:#14293A; --ink:#EAF2F7; --muted:#95AABB; --line:#1F3A4E;
+  --sea:#081B29; --land:#12293A; --land-hi:#1B3B52; --land-stroke:#2B5571; --label:#A9C0D0;
+  --accent:#F0A23A; --accent-ink:#1A1204; --good:#3CC48B; --bad:#EF6461;
+  --br:#3CC48B; --py:#EF6461; --ar:#6CC3F0; --cl:#C792EA;
+  --r-start:#3CC48B; --r-mid:#F0A23A; --r-end:#3FA7F0;
+  --shadow:0 20px 50px -24px rgba(0,0,0,.8);
+  --glass:rgba(14,31,44,.78);
+  --f-disp:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    color-scheme:light;
+    --bg:#EDF2F5; --surface:#FFFFFF; --surface-2:#E2EAF0; --ink:#0B1C28; --muted:#4E6477; --line:#C9D6E0;
+    --sea:#D3E6F1; --land:#E9EFF2; --land-hi:#D5E4EC; --land-stroke:#A5BCCB; --label:#3E5568;
+    --accent:#C4740E; --accent-ink:#FFFFFF; --good:#138A56; --bad:#D23F3C;
+    --br:#169A62; --py:#D8403D; --ar:#1E8FCB; --cl:#8A58C7;
+    --r-start:#169A62; --r-mid:#D98A16; --r-end:#1E7FCB;
+    --shadow:0 18px 40px -24px rgba(11,28,40,.45);
+    --glass:rgba(255,255,255,.85);
+  }
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#EDF2F5; --surface:#FFFFFF; --surface-2:#E2EAF0; --ink:#0B1C28; --muted:#4E6477; --line:#C9D6E0;
+  --sea:#D3E6F1; --land:#E9EFF2; --land-hi:#D5E4EC; --land-stroke:#A5BCCB; --label:#3E5568;
+  --accent:#C4740E; --accent-ink:#FFFFFF; --good:#138A56; --bad:#D23F3C;
+  --br:#169A62; --py:#D8403D; --ar:#1E8FCB; --cl:#8A58C7;
+  --r-start:#169A62; --r-mid:#D98A16; --r-end:#1E7FCB;
+  --shadow:0 18px 40px -24px rgba(11,28,40,.45);
+  --glass:rgba(255,255,255,.85);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;padding-inline:16px;padding-block:0 32px}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-disp);margin:0;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4.6vw,3rem);font-weight:850;font-stretch:112%;letter-spacing:-.01em}
+h3{font-size:1.2rem;font-weight:750;font-stretch:105%}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+
+/* Header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin-inline:-16px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.top-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0}
+.shield{display:inline-grid;place-items:center;min-width:44px;height:30px;padding:0 8px;border-radius:7px 7px 14px 14px;background:var(--accent);color:var(--accent-ink);font-family:var(--f-disp);font-weight:900;font-stretch:80%;font-size:.95rem;letter-spacing:.02em}
+.brand b{font-family:var(--f-disp);font-weight:850;font-stretch:115%;font-size:1.15rem;letter-spacing:-.01em}
+.navtop{display:flex;gap:4px}
+.navtop button,.navbot button{border:0;background:transparent;color:var(--muted);font-weight:600;border-radius:10px;padding:9px 14px;display:inline-flex;align-items:center;gap:8px}
+.navtop button[aria-current="page"]{background:var(--surface-2);color:var(--ink)}
+.navtop button:hover{color:var(--ink)}
+.navbot{display:none}
+svg.ic{width:18px;height:18px;flex:none}
+
+/* Generic */
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:11px 18px;font-weight:700;transition:transform .15s,background .15s,border-color .15s}
+.btn:hover{border-color:var(--accent)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:7px 12px;font-size:.88rem;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.88rem;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed="true"]{color:var(--ink);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-block:28px 18px}
+.section-head .h{display:grid;gap:10px;max-width:720px}
+.lead{color:var(--muted);font-size:1.05rem;max-width:62ch}
+.view{animation:viewIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes viewIn{from{transform:translateY(10px)}to{transform:none}}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;padding-block:36px 10px}
+.hero h1{font-size:clamp(2.6rem,7vw,5.4rem);font-weight:900;font-stretch:118%;letter-spacing:-.025em;line-height:.92}
+.hero h1 .o{display:block;background:linear-gradient(90deg,var(--r-start),var(--r-mid) 55%,var(--r-end));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .txt{display:grid;gap:18px}
+.hero-map{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--sea);box-shadow:var(--shadow)}
+.hero-map svg{display:block;width:100%;height:auto}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:2px}
+.stat b{font-family:var(--f-disp);font-weight:850;font-stretch:110%;font-size:clamp(1.4rem,3vw,2rem);line-height:1.05}
+.stat span{color:var(--muted);font-size:.85rem;font-weight:600}
+.countries{display:flex;flex-wrap:wrap;gap:8px}
+.cflag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px;font-weight:600;font-size:.9rem;background:var(--surface)}
+.cflag i{width:10px;height:10px;border-radius:50%}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.tile{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:20px;display:grid;gap:8px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-3px);border-color:var(--accent)}
+.tile .k{font-family:var(--f-mono);font-size:.75rem;color:var(--accent);letter-spacing:.1em}
+.tile p{color:var(--muted)}
+
+/* Map */
+.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}
+.map-stage{position:relative;height:min(74vh,720px);min-height:460px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--sea);touch-action:none;user-select:none;-webkit-user-select:none}
+.map-stage svg{width:100%;height:100%;display:block;cursor:grab}
+.map-stage svg.dragging{cursor:grabbing}
+.country{fill:var(--land);stroke:var(--land-stroke);stroke-width:.8;vector-effect:non-scaling-stroke;transition:fill .3s}
+.country.on{fill:var(--land-hi)}
+.clabel{font-family:var(--f-disp);font-weight:800;font-stretch:125%;letter-spacing:.3em;fill:var(--label);opacity:.55;text-anchor:middle;pointer-events:none;font-size:calc(var(--k,1) * 15px)}
+.ocean{font-family:var(--f-disp);font-weight:700;font-stretch:125%;letter-spacing:.35em;fill:var(--label);opacity:.45;font-size:calc(var(--k,1) * 12px);pointer-events:none}
+.river{fill:none;stroke:#3FA7F0;stroke-opacity:.55;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.rlabel{font-style:italic;fill:#5DB3EE;opacity:.8;font-size:calc(var(--k,1) * 10px);pointer-events:none}
+.tropic{stroke:var(--accent);stroke-width:1;stroke-dasharray:6 6;opacity:.5;vector-effect:non-scaling-stroke}
+.tlabel{fill:var(--accent);opacity:.75;font-family:var(--f-mono);font-size:calc(var(--k,1) * 10px);pointer-events:none}
+.region{cursor:pointer;transition:opacity .2s}
+.region ellipse{opacity:.22}
+.region:hover ellipse{opacity:.36}
+.region text{font-family:var(--f-disp);font-weight:750;font-stretch:110%;font-size:calc(var(--k,1) * 12px);fill:var(--ink);opacity:.8;text-anchor:middle;pointer-events:none}
+.route-glow{fill:none;stroke:url(#rg);stroke-width:10;stroke-opacity:.18;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.route{fill:none;stroke:url(#rg);stroke-width:4;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.route-flow{fill:none;stroke:#fff;stroke-opacity:.75;stroke-width:1.6;stroke-dasharray:2 14;vector-effect:non-scaling-stroke;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.branch{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:5 6;vector-effect:non-scaling-stroke}
+.stop{cursor:pointer}
+.stop .halo{fill:var(--c);opacity:.25;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.45}100%{transform:scale(1.9);opacity:0}}
+.stop .dot{fill:var(--bg);stroke:var(--c);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.stop.sel .dot{fill:var(--c)}
+.stop text{font-family:var(--f-body);font-weight:700;font-size:calc(var(--k,1) * 12px);fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:calc(var(--k,1) * 4px);stroke-linejoin:round;pointer-events:none}
+.stop:hover .dot{stroke-width:4}
+.truck{pointer-events:none}
+.map-hud{position:absolute;left:12px;right:12px;top:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.map-hud > *{pointer-events:auto}
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;align-content:flex-start}
+.filters .chip{background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.zoom{display:grid;gap:6px;align-content:start}
+.zoom button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:1.2rem;font-weight:700;display:grid;place-items:center}
+.tour{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:12px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.tour .bar{flex:1;height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;min-width:60px}
+.tour .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--r-start),var(--r-mid),var(--r-end))}
+.tour .km{font-family:var(--f-mono);font-size:.85rem;color:var(--muted);white-space:nowrap}
+.tour .play{width:42px;height:42px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.tour .nav2{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:transparent;display:grid;place-items:center;flex:none}
+.hint{position:absolute;left:50%;top:58px;transform:translateX(-50%);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.8rem;color:var(--muted);pointer-events:none;white-space:nowrap}
+.side{display:grid;gap:12px;align-content:start;max-height:min(74vh,720px);min-height:460px}
+.info{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;display:grid;gap:12px;align-content:start;overflow:auto}
+.info .tag{justify-self:start;display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted)}
+.info .tag i{width:8px;height:8px;border-radius:50%}
+.info h3{font-size:1.7rem;font-weight:850;font-stretch:112%}
+.info .fact{background:var(--surface-2);border-radius:14px;padding:12px 14px;font-size:.95rem}
+.info .fact b{display:block;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;color:var(--accent);margin-bottom:4px}
+.roads{display:flex;flex-wrap:wrap;gap:6px}
+.stoplist{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:8px;overflow:auto;display:grid;gap:2px;flex:1;min-height:0}
+.stoplist button{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:10px;border:0;background:transparent;border-radius:12px;padding:9px 10px;text-align:left}
+.stoplist button:hover,.stoplist button[aria-current="true"]{background:var(--surface-2)}
+.stoplist .n{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.stoplist .nm{font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stoplist .cc{font-family:var(--f-mono);font-size:.72rem;font-weight:700;padding:2px 6px;border-radius:6px;color:var(--bg)}
+.sheet-handle{display:none}
+
+/* Curiosities */
+.cur-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;perspective:1200px}
+.card{position:relative;height:300px;border:0;padding:0;background:transparent;text-align:left;border-radius:22px;animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 45ms)}
+@keyframes rise{from{transform:translateY(22px) scale(.98)}to{transform:none}}
+.card .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1);border-radius:22px;transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--flip,0deg)))}
+.card.flipped .inner{--flip:180deg}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:20px;display:grid;overflow:hidden;border:1px solid var(--line)}
+.front{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--c) 30%,transparent),transparent 60%),var(--surface);grid-template-rows:auto 1fr auto;gap:8px}
+.front::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--c) 22%,transparent),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover .front::after{opacity:1}
+.front .cat{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.front .big{align-self:center;font-family:var(--f-disp);font-weight:900;font-stretch:118%;font-size:clamp(2.6rem,6vw,3.4rem);line-height:.95;letter-spacing:-.02em;color:var(--ink)}
+.front .big small{display:block;font-size:.95rem;font-weight:700;font-stretch:100%;letter-spacing:0;color:var(--muted);margin-top:6px}
+.front .ttl{font-weight:700;font-size:1.05rem;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.front .ttl span.turn{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);white-space:nowrap}
+.back{background:var(--surface-2);transform:rotateY(180deg);align-content:start;gap:10px;overflow:auto}
+.back h3{color:var(--c)}
+.back p{font-size:.95rem}
+.back .src{font-size:.78rem;color:var(--muted)}
+.cur-tools{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Quiz */
+.quiz-wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.qpanel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;display:grid;gap:18px;position:relative;overflow:hidden}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.qprog{display:flex;gap:4px;flex:1}
+.qprog span{flex:1;height:6px;border-radius:6px;background:var(--surface-2)}
+.qprog span.ok{background:var(--good)} .qprog span.no{background:var(--bad)} .qprog span.cur{background:var(--accent)}
+.timer{position:relative;width:52px;height:52px;flex:none}
+.timer svg{transform:rotate(-90deg)}
+.timer b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-mono);font-size:1rem}
+.qq{font-family:var(--f-disp);font-weight:800;font-stretch:108%;font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.15}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:14px;padding:12px 14px;font-weight:600;transition:transform .15s,border-color .15s,background .15s}
+.opt:hover:not(:disabled){transform:translateX(4px);border-color:var(--accent)}
+.opt .l{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-mono);font-weight:700;background:var(--surface);border:1px solid var(--line)}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 16%,var(--surface))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--surface));animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.opt:disabled{cursor:default}
+.explain{background:var(--surface-2);border-radius:14px;padding:12px 14px;font-size:.95rem}
+.scorebar{display:flex;gap:14px;flex-wrap:wrap;font-weight:700}
+.scorebar span{display:inline-flex;gap:6px;align-items:center}
+.pop{position:absolute;right:24px;top:70px;font-family:var(--f-disp);font-weight:900;font-size:1.6rem;color:var(--good);animation:popup 1s ease-out forwards;pointer-events:none}
+@keyframes popup{0%{transform:translateY(10px) scale(.8);opacity:0}20%{opacity:1;transform:none}100%{transform:translateY(-30px);opacity:0}}
+.intro-q{display:grid;gap:14px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rules div{background:var(--surface-2);border-radius:14px;padding:12px}
+.rules b{display:block;font-family:var(--f-disp);font-size:1.3rem;font-weight:850}
+.rules span{font-size:.85rem;color:var(--muted)}
+.field{display:grid;gap:6px}
+.field label{font-weight:700;font-size:.9rem}
+.field input,.field select{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}
+.final{text-align:center;display:grid;gap:12px;justify-items:center}
+.final .pts{font-family:var(--f-disp);font-weight:900;font-stretch:120%;font-size:4rem;line-height:1;background:linear-gradient(90deg,var(--r-start),var(--r-mid),var(--r-end));-webkit-background-clip:text;background-clip:text;color:transparent}
+.medal{font-size:2.6rem}
+.rank{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px;display:grid;gap:14px}
+.rank-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.podium{display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:end;gap:8px;min-height:190px}
+.pod{display:grid;justify-items:center;gap:6px;text-align:center}
+.pod .av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-disp);font-weight:900;font-size:1.2rem;color:var(--bg)}
+.pod .nm{font-weight:700;font-size:.9rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .pt{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.pod .blk{width:100%;border-radius:14px 14px 6px 6px;display:grid;place-items:center;font-family:var(--f-disp);font-weight:900;font-size:1.6rem;color:var(--bg);animation:grow .8s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom}
+@keyframes grow{from{transform:scaleY(.2)}to{transform:none}}
+.pod.p1 .blk{height:96px;background:linear-gradient(180deg,#FFD66B,#E0A21B)} .pod.p1 .av{background:#F2C14E}
+.pod.p2 .blk{height:70px;background:linear-gradient(180deg,#E3E8EE,#A9B4BF)} .pod.p2 .av{background:#C8D1DA}
+.pod.p3 .blk{height:52px;background:linear-gradient(180deg,#F0B386,#C27A45)} .pod.p3 .av{background:#DB9763}
+.pod.empty .blk{background:var(--surface-2)!important;color:var(--muted)}
+.rlist{display:grid;gap:6px;list-style:none;margin:0;padding:0}
+.rlist li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface-2);border-radius:12px;padding:9px 12px;animation:slide .4s both;animation-delay:calc(var(--i) * 40ms)}
+@keyframes slide{from{transform:translateX(12px)}to{transform:none}}
+.rlist li.me{outline:2px solid var(--accent)}
+.rlist .pos{font-family:var(--f-mono);color:var(--muted);font-weight:700}
+.rlist .who{display:grid;min-width:0}
+.rlist .who b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rlist .who span{font-size:.8rem;color:var(--muted)}
+.rlist .pts{font-family:var(--f-mono);font-weight:700;text-align:right}
+.rlist .pts small{display:block;font-size:.72rem;color:var(--muted);font-weight:500}
+.del{border:0;background:transparent;color:var(--muted);font-size:.75rem;padding:0;text-decoration:underline}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:12px;align-content:start}
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.timeline li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:14px;position:relative;padding-bottom:18px}
+.timeline li::before{content:"";position:absolute;left:8px;top:18px;bottom:0;width:2px;background:var(--line)}
+.timeline li:last-child::before{display:none}
+.timeline li i{width:18px;height:18px;border-radius:50%;border:3px solid var(--c);background:var(--bg);margin-top:3px}
+.timeline b{font-family:var(--f-disp);font-weight:800;font-size:1.05rem}
+.faq details{border-top:1px solid var(--line);padding-block:12px}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::after{content:"+";font-family:var(--f-mono);color:var(--accent)}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--muted);margin-top:8px}
+.links a{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:var(--surface-2);color:var(--ink);text-decoration:none;font-weight:600}
+.links a:hover{outline:1px solid var(--accent)}
+.links{display:grid;gap:8px}
+
+footer{margin-top:48px;padding-block:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .club{display:flex;align-items:center;gap:12px}
+footer .atom{width:42px;height:42px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;flex:none}
+footer p{color:var(--muted);font-size:.9rem}
+footer strong{color:var(--ink)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:80;background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;font-weight:700;max-width:calc(100% - 32px)}
+
+@media (max-width:980px){
+  .map-layout{grid-template-columns:1fr}
+  .side{max-height:none;min-height:0}
+  .stoplist{display:flex;overflow-x:auto;padding:6px;border-radius:16px}
+  .stoplist button{grid-template-columns:auto auto;flex:none}
+  .stoplist .n{display:none}
+  .quiz-wrap{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .navtop{display:none}
+  .navbot{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around}
+  .navbot button{flex-direction:column;gap:3px;font-size:.7rem;padding:6px 8px;flex:1}
+  .navbot button svg.ic{width:22px;height:22px}
+  .navbot button[aria-current="page"]{color:var(--accent)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiles{grid-template-columns:1fr}
+  .map-stage{height:62vh;min-height:380px;margin-inline:-16px;border-radius:0;border-inline:0}
+  .hint{top:auto;bottom:74px}
+  .tour{left:8px;right:8px;bottom:8px}
+  .filters .chip{padding:6px 10px;font-size:.8rem}
+  .rules{grid-template-columns:1fr 1fr 1fr}
+  .card{height:280px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="top">
+  <div class="top-in">
+    <button class="brand" data-go="inicio" aria-label="Início">
+      <span class="shield">BIO</span><b>Rota Bioceânica</b>
+    </button>
+    <nav class="navtop" aria-label="Seções" id="navtop"></nav>
+  </div>
+</header>
+<nav class="navbot" aria-label="Seções" id="navbot"></nav>
+
+<div class="wrap">
+<main>
+  <!-- INICIO -->
+  <section data-view="inicio" class="view">
+    <div class="hero">
+      <div class="txt">
+        <p class="eyebrow">Corredor Rodoviário Bioceânico · Clube de Ciências</p>
+        <h1>Do Atlântico <span class="o">ao Pacífico</span></h1>
+        <p class="lead">Uma estrada de cerca de 2.400 km que sai de Campo Grande, cruza o Pantanal, o Chaco e os Andes e chega aos portos do Chile. Explore o mapa, descubra curiosidades e teste o que você sabe.</p>
+        <div class="countries">
+          <span class="cflag"><i style="background:var(--br)"></i>Brasil</span>
+          <span class="cflag"><i style="background:var(--py)"></i>Paraguai</span>
+          <span class="cflag"><i style="background:var(--ar)"></i>Argentina</span>
+          <span class="cflag"><i style="background:var(--cl)"></i>Chile</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn primary" data-go="mapa" data-tour="1">▶ Viajar pela rota</button>
+          <button class="btn" data-go="quiz">Fazer o quiz</button>
+        </div>
+      </div>
+      <div class="hero-map" id="hero-map" aria-label="Mapa resumido da rota de Campo Grande a Antofagasta" role="img"></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b class="mono">≈ 2.400 km</b><span>de Campo Grande a Antofagasta</span></div>
+      <div class="stat"><b>4 países</b><span>Brasil, Paraguai, Argentina e Chile</span></div>
+      <div class="stat"><b class="mono">4.200 m</b><span>altitude do Paso de Jama, nos Andes</span></div>
+      <div class="stat"><b class="mono">1.294 m</b><span>ponte sobre o Rio Paraguai</span></div>
+    </div>
+    <div class="tiles">
+      <button class="tile" data-go="mapa"><span class="k">01 · MAPA</span><h3>Mapa interativo</h3><p>Arraste, aproxime e toque nas cidades. Ou aperte play e siga o caminhão até o Pacífico.</p></button>
+      <button class="tile" data-go="curiosidades"><span class="k">02 · CURIOSIDADES</span><h3>O que tem no caminho</h3><p>Menonitas no Chaco, água que ferve a 86 °C e o deserto mais seco do mundo.</p></button>
+      <button class="tile" data-go="quiz"><span class="k">03 · QUIZ</span><h3>Quiz com ranking</h3><p>Responda rápido, faça sequência de acertos e dispute o pódio com sua turma.</p></button>
+    </div>
+  </section>
+
+  <!-- MAPA -->
+  <section data-view="mapa" class="view" hidden>
+    <div class="section-head">
+      <div class="h"><p class="eyebrow">Mapa interativo</p><h2>Por onde a rota passa</h2></div>
+      <p class="muted" style="max-width:40ch">Arraste para mover, use a roda do mouse ou dois dedos para aproximar. Toque em uma cidade para ver os detalhes.</p>
+    </div>
+    <div class="map-layout">
+      <div class="map-stage" id="stage">
+        <svg id="map" role="application" aria-label="Mapa da Rota Bioceânica"></svg>
+        <div class="map-hud">
+          <div class="filters" id="filters"></div>
+          <div class="zoom">
+            <button id="z-in" aria-label="Aproximar">+</button>
+            <button id="z-out" aria-label="Afastar">−</button>
+            <button id="z-fit" aria-label="Ver rota inteira" title="Ver rota inteira"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          </div>
+        </div>
+        <div class="tour">
+          <button class="nav2" id="t-prev" aria-label="Parada anterior">‹</button>
+          <button class="play" id="t-play" aria-label="Viajar pela rota"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button class="nav2" id="t-next" aria-label="Próxima parada">›</button>
+          <div class="bar"><i id="t-bar"></i></div>
+          <span class="km" id="t-km">0 km</span>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="info" id="info"></div>
+        <div class="stoplist" id="stoplist" role="list"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CURIOSIDADES -->
+  <section data-view="curiosidades" class="view" hidden>
+    <div class="section-head">
+      <div class="h"><p class="eyebrow">Curiosidades</p><h2>Você sabia?</h2><p class="lead">Toque em um card para virar e descobrir a história por trás do número.</p></div>
+      <div class="cur-tools" id="cur-tools"></div>
+    </div>
+    <div class="cur-grid" id="cur-grid"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section data-view="quiz" class="view" hidden>
+    <div class="section-head">
+      <div class="h"><p class="eyebrow">Quiz com ranking</p><h2>Quem conhece a rota?</h2><p class="lead">10 perguntas sorteadas. Acertar rápido e em sequência vale mais pontos.</p></div>
+    </div>
+    <div class="quiz-wrap">
+      <div class="qpanel" id="qpanel"></div>
+      <div class="rank" id="rank"></div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section data-view="sobre" class="view" hidden>
+    <div class="section-head"><div class="h"><p class="eyebrow">Sobre a rota</p><h2>Um corredor entre dois oceanos</h2><p class="lead">O Corredor Rodoviário Bioceânico, também chamado de Corredor de Capricórnio, liga o Centro-Oeste brasileiro aos portos do norte do Chile, passando pelo Chaco paraguaio e pelo noroeste argentino.</p></div></div>
+    <div class="about-grid">
+      <div class="panel">
+        <h3>Trajeto por país</h3>
+        <ol class="timeline">
+          <li style="--c:var(--br)"><i></i><div><b>Brasil</b><p class="muted">Campo Grande → Porto Murtinho, pelas rodovias BR-060 e BR-267, atravessando o Pantanal sul.</p></div></li>
+          <li style="--c:var(--py)"><i></i><div><b>Paraguai</b><p class="muted">Carmelo Peralta → Loma Plata → Mariscal Estigarribia → Pozo Hondo, pela Ruta PY-15 (cerca de 530 km no Chaco).</p></div></li>
+          <li style="--c:var(--ar)"><i></i><div><b>Argentina</b><p class="muted">Misión La Paz → Tartagal → Jujuy e Salta → Paso de Jama, subindo dos vales até a Puna.</p></div></li>
+          <li style="--c:var(--cl)"><i></i><div><b>Chile</b><p class="muted">Paso de Jama → San Pedro de Atacama → Calama → portos de Antofagasta, Mejillones e Iquique.</p></div></li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>Situação em 2026</h3>
+        <ul style="margin:0;padding-left:20px;display:grid;gap:8px">
+          <li>A <strong>ponte internacional</strong> entre Porto Murtinho e Carmelo Peralta tem 1.294 m e está em fase final, com entrega prevista para o segundo semestre de 2026.</li>
+          <li>No Paraguai, o trecho Carmelo Peralta–Loma Plata (cerca de 275 km) foi inaugurado em 2022; o trecho Mariscal Estigarribia–Pozo Hondo está em pavimentação.</li>
+          <li>A rota pode reduzir em até duas semanas o tempo de viagem das exportações do Centro-Oeste para a Ásia.</li>
+        </ul>
+        <p class="muted" style="font-size:.85rem">Informações de obras mudam rápido. Confira as fontes abaixo para a situação mais recente.</p>
+      </div>
+      <div class="panel faq">
+        <h3>Perguntas frequentes</h3>
+        <details><summary>Por que “bioceânica”?</summary><p>“Bi” quer dizer dois. A rota liga dois oceanos: o Atlântico, pelos portos brasileiros, e o Pacífico, pelos portos do norte do Chile.</p></details>
+        <details><summary>A rota já está funcionando?</summary><p>Em partes. Muitos trechos já existem e são usados, mas a ligação completa depende da ponte sobre o Rio Paraguai e da pavimentação do Chaco paraguaio, com conclusão prevista para 2026. Em 2015, os presidentes dos quatro países assinaram a Declaração de Assunção, que deu início oficial ao projeto.</p></details>
+        <details><summary>Quais os maiores desafios?</summary><p>Construir e manter estradas no Chaco, uma região quente e isolada; subir os Andes a mais de 4.000 m; integrar as alfândegas de quatro países; e proteger biomas sensíveis como o Pantanal e o Gran Chaco.</p></details>
+        <details><summary>Como Mato Grosso do Sul ganha com isso?</summary><p>O estado vira porta de saída para o Pacífico, o que pode baratear exportações de grãos e carne, atrair empresas de logística e desenvolver cidades como Porto Murtinho.</p></details>
+        <details><summary>E o meio ambiente?</summary><p>Mais tráfego pode aumentar o desmatamento, os atropelamentos de animais e a pressão sobre comunidades indígenas. Por isso são necessários estudos de impacto, fiscalização e passagens de fauna.</p></details>
+      </div>
+      <div class="panel">
+        <h3>Para saber mais</h3>
+        <div class="links">
+          <a href="https://www.semadesc.ms.gov.br/ponte-internacional-da-rota-bioceanica-atinge-75-de-execucao-e-deve-ser-entregue-no-segundo-semestre-de-2026/" target="_blank" rel="noopener">Governo de MS: andamento da ponte <span>↗</span></a>
+          <a href="https://rotabioceanica.com.br/tracado-e-caracteristicas/" target="_blank" rel="noopener">Rota Bioceânica: traçado e características <span>↗</span></a>
+          <a href="https://pt.wikipedia.org/wiki/Corredor_bioce%C3%A2nico" target="_blank" rel="noopener">Wikipédia: Corredor bioceânico <span>↗</span></a>
+          <a href="https://en.wikipedia.org/wiki/Route_15_(Paraguay)" target="_blank" rel="noopener">Ruta PY-15 no Paraguai (inglês) <span>↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="club">
+    <span class="atom" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.8" fill="var(--accent)"/></svg></span>
+    <div><p><strong>Projeto produzido na Escola Estadual Waldemir Barros da Silva</strong> · Campo Grande/MS</p><p>Clube de Ciências Escolar · 2026</p></div>
+  </div>
+  <p>Mapa esquemático para fins educativos. Distâncias e traçado aproximados.</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+const MAPDATA = {"W":1000,"H":560,"scale":1909.859317102744,"tx":2470,"ty":-473.8124574566501,"countries":{"UY":"M567.9,580L568.9,579.5L572.1,579.2L575.6,579.4L576.3,580L567.9,580Z","PE":"M170.6,-20L170.6,-19.7L169.4,-16.4L168.2,-14.6L167.5,-13.3L169.3,-10L170.8,-3.3L172,-1.9L173.6,0.8L174.3,3.4L174,4.4L171,5.6L169.9,6.7L169.5,10.5L168.2,11.9L166,13.8L164.6,15.8L163.4,17.3L162.2,18.1L161.6,20.6L160.8,23.3L158,24.9L157.5,28.1L157.5,30.7L159,33.3L163.8,38.8L164.2,40.2L161.5,43.5L159.9,45.8L156.1,52.8L156,54.1L156.9,57.5L162.8,71.8L163.8,72.9L165.6,74.3L168.4,74.1L172.9,75.7L175,77.4L175.3,78.3L174.8,78.9L172.4,80.1L169.8,81.7L168.9,83.1L168.7,85.5L169.3,88.9L168.2,90L165.6,91.4L163.4,93.3L161.1,96.5L157.3,101.4L156,102.8L155.4,104.4L153.2,105L149.1,108.3L148.5,110L149.1,111.7L151.2,113L152.6,114.9L153,117.4L153,119L150.4,121.4L147.2,124L143.1,124.6L141.6,125.9L141.9,128.8L143.2,132.8L143.2,135.9L142,139.6L139.2,143.6L134.7,146.2L130.5,147.7L127.3,147.7L124,148L122.7,148.4L120.3,146.1L109.4,138.1L105.3,133.9L101.5,131.9L92.1,125.2L91.2,123L90.1,116.1L88.8,114.1L85.6,111.7L77.5,108.3L74.4,106.6L71.1,103.6L66.3,101.4L61,97.1L57.9,93.5L54.4,91.2L43.5,87.9L38.1,84.7L27.9,80.1L23.4,77.1L12.4,73.6L9.2,71.9L-1.6,63.6L-9,60.8L-15.2,56.2L-20,53.6L-20,-20Z","PY":"M531.3,212.7L532,215.3L532.5,217.2L533.6,218.7L534.7,220.6L535.8,221.6L536.6,223.3L536.4,225.4L536.8,227.9L537.3,230.2L537.9,230.8L539.5,231.4L540.3,233.4L539.7,234.4L540,235.6L540.6,236.8L540,237.9L540.2,238.7L541.3,239.5L542.4,242.3L542.5,247.2L541.3,249.8L540.4,251.9L540.2,253.2L540.9,255.1L539.8,257.4L538.5,260.1L538.8,262L539,263.8L539.1,265.6L539.5,267.4L539,269.3L538.5,271L538.4,272.9L538.9,275L537.9,277L537.3,278.5L537.2,279.9L538.2,282.2L540.7,283.1L542.6,283.3L544.5,282.2L546,281.8L548.6,282.8L551,284.8L554.1,285L556.9,285.3L558.9,286L562,285.3L565.3,286L569,287L572.1,288L575.1,287.8L577.5,287.7L579.9,286.6L582.2,286.7L584,284.8L585,283.1L585.9,281.9L588.4,281L590.1,281.6L591.6,284.7L594.1,286.5L595.2,287.8L597,288.3L601,288.5L603.6,288.3L606.4,289.3L608.4,289.3L610,291L611.6,293L611.7,296.7L613.2,299.6L615.1,300.6L616,302.4L615.8,304.9L614.8,307.5L615,310.2L615.9,312.7L615.9,315.2L616.6,317.8L618,319.9L618.4,323.4L618.2,325.9L619,327.3L619.4,329.4L618.8,331.1L618.6,333.3L618.7,335.4L619.4,337.1L621.3,339.3L621.9,343.1L621.9,345.8L622.8,348.9L624.4,350.3L627.1,350.8L630.2,351.3L633.9,350.6L637.3,349.8L639.1,348.9L642.8,346.6L645.9,345.3L647.6,344.4L649.2,343.8L652.4,345.3L655.3,347.1L657.7,349.6L661.9,352.4L661.2,353.1L659.4,355.3L659.5,358L660.7,361.9L659.6,369.9L656.2,382.4L654.9,389.7L655.4,391.8L654.2,395.4L649.6,403.3L649.5,408.5L648.9,424.5L647.4,435.7L644.8,444L642.4,448.5L640.4,449L638.8,450.4L637.9,452.5L636.2,454.3L633.7,455.7L632.4,457.2L632.1,458.9L629.7,460L625.2,460.5L622.4,461.8L621.7,464.1L620.1,465.8L617.8,467.1L616.8,469.3L616.9,472.2L615.6,474.9L612.8,477L610.3,477.1L608,475L605,473.7L601,473L597.9,473.6L595.3,475.2L593,477.9L591,481.6L588.8,482.2L586.3,479.7L583.2,479L579.4,480L576.4,479.7L574.3,478L570.9,477.8L566.2,479.1L557,477.6L543,473.4L531.1,471.7L516.6,473.2L515.2,468.8L516.1,466.4L518.4,464.6L519.9,462.6L520.5,460.3L522.1,458.5L524.8,457.4L525.9,456.1L525.6,454.9L526,453.9L527.6,452.9L528.4,451.4L528.7,449.4L529.3,448.4L530.2,447.6L530.4,446.3L529.9,442L529.9,438.4L530.6,435.6L531.6,434L532.2,433.6L532.8,432.6L533,430.9L534,429.4L538.5,426.2L540.3,424.5L540.4,422.9L541.2,420.8L543.9,416.2L544.8,414L544.9,413L545.8,411.9L549.1,409.4L551,407L551.2,404.7L550.4,402.2L548.5,399.4L542.6,392.3L538,389.1L532.2,386.4L528.2,385.6L526.4,386.5L524.5,385.8L522.6,383.4L519.3,381.5L512.5,379.4L497.1,371.2L490.9,367.3L488.8,364.8L483.1,360.4L473.6,354.1L466.3,351L461.2,351.2L453.2,349.3L442,345.5L435.6,341.7L433.9,338.1L429.7,334.5L423.2,330.9L419.8,328.5L419.6,327.4L417.7,325.9L414,324.1L410,320.9L405.7,316.4L401.1,309.6L396.2,300.3L390.9,294L385.3,290.8L382.5,288.7L382.5,287.7L381.7,286.7L382.4,284.8L384.4,277.9L387.4,267.6L390.4,257.1L394.2,244.8L394.2,236L394.2,226.8L399.3,219.3L402.9,213.9L406.2,208.8L409.3,200L411.4,194.3L419.6,192.9L433.5,189.8L440.4,188.4L455,185.2L469.8,181.9L485.4,181.7L500.4,181.6L512,188.7L520.9,194.3L530.7,200.4L531.3,201.6L532,206.8Z","CL":"M90.1,580L91.8,572.7L92.8,561.8L92.5,553.9L91.5,550.3L87.2,544.6L86,534.2L86.8,531.5L90.6,528.6L93.1,524.5L94.4,518.3L97.2,513.3L98.2,501.5L100.4,492L101.6,488.8L105.2,484.6L105.8,483.5L106.4,480.4L106.2,473L106.8,468.5L109.5,459.6L109.9,455.5L113,446.4L113.7,439.9L115.2,436.5L114.6,432.6L115.5,424L113.4,419.1L112.9,416.2L115.5,407.4L117.4,405.3L120.3,401.2L121.6,396.5L121.9,393.7L118,379.2L117.6,374.2L118.4,362.8L119.7,355.4L119.4,349.5L119.7,346.5L120.4,342.7L123,338.1L123.6,334.8L122.7,333.5L119.6,331.8L117.1,327.6L116.8,323.6L117.7,320.6L117.9,316.4L121.6,315.6L123.7,313.2L125.6,308.8L128,298.2L129.1,285.2L130.5,277.4L131.5,273.4L132.3,265.3L133.8,260L134,255.2L133.8,251.5L130.2,232.6L130.2,225.7L131.7,215L131.7,199.9L131.5,196.4L130,193.1L129.7,188.7L127.5,180.9L125.5,165.4L125.5,157.2L124.6,150.3L122.7,148.4L122.7,148.4L124,148L127.3,147.7L130.5,147.7L134.7,146.2L139.2,143.6L142,139.6L143.2,135.9L143.2,132.8L141.9,128.8L141.6,125.9L143.1,124.6L147.2,124L150.4,121.4L153,119L153.6,123L158.1,128.3L159.6,134.3L160.6,135.1L166.9,138.1L167,138.8L166,139.9L165.2,141.4L165.8,143.4L166.9,146.2L167.4,148.8L168,151.5L168.7,155.6L169.2,159.4L170.7,164.8L171.1,168.3L171.1,170.4L172.3,172.4L174.7,174.8L178,177.2L180.7,180L182.6,181.9L185.1,183.5L186.9,184.9L187.6,185.9L187.9,186.7L187.2,187.5L184.2,191.3L180.1,196.9L180.1,197.6L184,201.7L184.6,203.4L184.6,205.6L183.3,208.4L179.1,209.3L178.2,210L178,210.9L179,212.1L178.9,214.8L180.4,217.8L179.6,218.8L178,220.3L178,221.6L178.5,223.1L180.2,224.3L186.7,228.6L187.2,229.2L187,229.6L184.5,232.4L184.3,234.2L184.4,237.1L184.8,238.9L185.6,239.7L188.8,240.5L192.9,247.1L196.8,253.1L196.8,258.4L197.1,264.5L199.6,269.4L200,273.2L200.7,277.6L203.7,280.3L204.9,285.6L205.2,288.4L205,290.2L207.3,296L207.6,300.9L207,304.5L207.1,306.5L207.3,307.9L209.4,309.2L210.2,310L213.1,310.3L217.3,310.4L224.6,309.1L230.1,307.8L236.4,314.4L233.7,323.2L229.4,337.3L226,348.3L225.4,349.8L224.8,351.9L217.6,355L207.1,359.5L201.8,361.9L195,365L193.4,367.5L191.4,368.9L189.2,370.6L188.5,372.5L186.4,373.7L184.6,378L184.6,381.3L185.7,383.6L187.8,384.5L188.5,387.3L189.1,389.2L190.5,390.7L190.2,391.9L189,392.8L186.8,393.3L185.4,396L183.6,402.8L183.3,405.2L185.2,411.4L186.3,414.6L189.1,426.7L189.6,429.9L185.7,434.5L184.2,437.3L183.6,439.8L183.6,441.7L183.9,443.5L187.2,449.1L190.9,454.3L192.7,456.9L192.7,460.5L191.8,462.5L189.8,463.3L185.5,464.6L183.6,466.7L181.6,467L179.7,465.4L177.7,465.8L175.2,467.2L174.2,470.7L171.9,476.7L170,478.3L168.6,482.9L166,489.4L164.8,493.3L164.2,496.2L161.6,498L158.6,501.7L156.3,505.3L155.5,506.3L153.7,506.6L152.5,509.9L148.2,514.7L147.1,520.3L145.5,523.4L145.3,528.8L142.9,538.7L142.4,540.9L140,542.7L136.8,546.5L135.8,549.4L137.2,557.9L139,566.4L139.2,570.4L138.4,575.9L138,578.3L139.2,579.3L141.2,579.9L141.2,580L90.1,580Z","BR":"M1020,315.6L1018.9,316L1012.2,316.8L1006.8,318L1004.2,316.4L1006.8,315.6L1010.2,316L1014.1,314.7L1013.2,313.1L1007.8,311.1L1001.7,312.3L998.4,314.7L991,314.5L982,316.3L980.6,318.2L980.8,321.8L982.6,322.6L984.3,324.2L982.6,325.8L981.1,326.5L971.6,328.2L962.8,335.2L959.1,336.1L955.9,339.2L955.5,341.9L954.6,343.4L952.4,343.6L947.8,342.1L941.8,342L937.6,343.2L915.7,354.7L907.8,359.3L898.8,368.7L883.6,379.2L875.6,385.6L874.2,387.2L872.8,387.3L870.3,388.6L871.4,389.7L873.1,389.8L872.4,393.5L869.2,396L863.2,402.6L861.9,402.2L863.8,398.7L860.8,398.6L856.5,397.3L854.7,398.7L855.8,402.2L854.1,403.6L851.2,403.8L848.5,403.4L845.6,400.9L846.9,405.4L853,406.5L855.7,407.6L856.6,409.3L851.8,417.4L847.8,418.5L847.4,419.6L849.6,419.6L850.8,421.8L849.3,430.9L847.4,432.6L846.2,432.7L845,434.2L846.7,437.2L848.2,439.3L848,443.5L847.4,447L847.4,450.4L849.4,456.9L850.2,463.7L851,466.1L851.5,468.8L850.2,471.3L850.9,475.4L848.6,482.4L849.8,492.5L849.3,501.9L848.4,506.9L846.9,510.8L843.4,515.8L843.3,520.8L835.9,525.5L827.6,532.1L820,539.9L811.8,550.9L802.2,567.6L797.7,580L762.2,580L762.2,580L762.2,579.9L761.7,577.6L760,576.7L760.1,580L576.3,580L576.3,580L575.6,579.4L572.1,579.2L568.9,579.5L567.9,580L552.1,580L552.1,580L556.5,576.6L559.4,573L560,569.8L562.5,566.9L567.1,564.4L572,559.7L577.6,552.9L581,548L582.1,544.7L584.4,542.3L587.5,540.5L590.2,536.9L592.6,531.3L595.8,527L600,523.7L602.2,521L602.7,518.9L603.8,517.6L605.6,517L606.6,515.8L606.4,514.2L607,513.1L608,512.4L609.8,512.7L612.3,513.7L613.8,513.5L614.2,512.1L613.6,510.5L611.8,508.7L612.4,506.8L617.2,503.6L620.7,502.4L623,500.5L625.2,497.4L628.5,495.2L633.3,494.1L634.5,492.9L634.4,491.4L635.4,490.3L638.1,489.5L639.7,488.1L639.9,485.9L640.8,483.9L642.3,482.1L644.1,481.4L646,481.9L647.8,481.2L649.5,479.4L651.6,478.5L653.8,478.6L655,478.2L659.1,477.3L661.3,475.8L663.2,472.3L664.8,471L666.2,471.8L668.7,470.6L672.2,467.5L672.8,467.4L675.4,466L678.1,460.7L679.4,457.1L679,454.2L678.2,452.1L678.6,449L679.4,440.7L679.6,437.3L681.1,434.9L681,432.6L678.4,427.3L675.9,422.7L674.5,414.9L673.6,412L671.5,411.2L669.6,408.6L667.2,408.4L666.1,407.4L664.9,406.6L663.1,406.8L661.6,408.3L658.9,408.4L657.2,409L655.2,410.3L653.2,409.7L652,408.5L649.5,408.5L649.6,403.3L654.2,395.4L655.4,391.8L654.9,389.7L656.2,382.4L659.6,369.9L660.7,361.9L659.5,358L659.4,355.3L661.2,353.1L661.9,352.4L657.7,349.6L655.3,347.1L652.4,345.3L649.2,343.8L647.6,344.4L645.9,345.3L642.8,346.6L639.1,348.9L637.3,349.8L633.9,350.6L630.2,351.3L627.1,350.8L624.4,350.3L622.8,348.9L621.9,345.8L621.9,343.1L621.3,339.3L619.4,337.1L618.7,335.4L618.6,333.3L618.8,331.1L619.4,329.4L619,327.3L618.2,325.9L618.4,323.4L618,319.9L616.6,317.8L615.9,315.2L615.9,312.7L615,310.2L614.8,307.5L615.8,304.9L616,302.4L615.1,300.6L613.2,299.6L611.7,296.7L611.6,293L610,291L608.4,289.3L606.4,289.3L603.6,288.3L601,288.5L597,288.3L595.2,287.8L594.1,286.5L591.6,284.7L590.1,281.6L588.4,281L585.9,281.9L585,283.1L584,284.8L582.2,286.7L579.9,286.6L577.5,287.7L575.1,287.8L572.1,288L569,287L565.3,286L562,285.3L558.9,286L556.9,285.3L554.1,285L551,284.8L548.6,282.8L546,281.8L544.5,282.2L542.6,283.3L540.7,283.1L538.2,282.2L537.2,279.9L537.3,278.5L537.9,277L538.9,275L538.4,272.9L538.5,271L539,269.3L539.5,267.4L539.1,265.6L539,263.8L538.8,262L538.5,260.1L539.8,257.4L540.9,255.1L540.2,253.2L540.4,251.9L541.3,249.8L542.5,247.2L542.4,242.3L541.3,239.5L540.2,238.7L540,237.9L540.6,236.8L540,235.6L539.7,234.4L540.3,233.4L539.5,231.4L537.9,230.8L537.3,230.2L536.8,227.9L536.4,225.4L536.6,223.3L535.8,221.6L534.7,220.6L533.6,218.7L532.5,217.2L532,215.3L531.3,212.7L533.6,212.2L534.4,210.8L536,208.8L538,208.3L540.4,207.6L541.3,206.1L535.6,200.9L532.3,197.8L534.3,193.5L537.6,186.4L540.8,179.5L543.3,174.3L543.9,173.4L546.1,173L545.7,170.3L545.6,168.5L543.9,168.5L545.8,162L548.7,153L550.9,146.1L551.6,145L553.2,144.6L553.5,143.9L551.6,142.7L550.4,140.6L548,134.5L544,124.8L543.7,121.4L542.2,119.2L539.8,120L537,119.2L529.8,114L525.1,111.2L523.5,109.5L522.8,104.1L521.4,98.3L520.8,91L521,89.1L525,83.7L525,80.8L525.3,78.4L525.2,76.5L524.1,76.4L522.6,77.3L520.2,77.9L518.7,78L504.8,77.4L488.8,76.8L475.6,76.4L464.1,75.9L463.8,71.2L463.2,63.2L462.7,57.5L462,48.6L457.3,43L452.4,36.9L450.6,35.4L456.6,35.2L460.9,35.1L460,18.8L458.7,17.2L457.5,12L456.8,9L454.6,6.6L454.2,3.9L454.5,2.1L455.7,1L456.6,-1.8L456,-4.6L454.6,-7.1L453.1,-9.6L450.2,-11.2L445.9,-13.9L439.5,-17.5L434.1,-19.9L432.3,-19.6L422.8,-18.7L419.6,-18.2L417.4,-18.7L410.4,-18.7L408.4,-20L1020,-20ZM999,319.5L1000,320.5L998.1,320.3L996,321.2L992.6,322L991.3,320.5L994.2,318.5L995.2,317L996,317.3L996.9,318.4ZM850.5,439.2L849.9,439.6L847.8,435L852,430.5L853.4,432.3L852.3,435.9L851.1,438.3ZM961.3,346.6L961.3,348.5L960,347.5L956.2,348.3L954.9,346.9L960,340.7L960.9,341.6L961.6,342.7L962.2,344.3L961.6,345.3ZM853.8,490.3L851.5,492L852,483L853.2,480.1L854.5,477.9L856.2,476.5L857.4,478.4L856.4,482.7L853.4,488Z","BO":"M408.4,-20L410.4,-18.7L417.4,-18.7L419.6,-18.2L422.8,-18.7L432.3,-19.6L434.1,-19.9L439.5,-17.5L445.9,-13.9L450.2,-11.2L453.1,-9.6L454.6,-7.1L456,-4.6L456.6,-1.8L455.7,1L454.5,2.1L454.2,3.9L454.6,6.6L456.8,9L457.5,12L458.7,17.2L460,18.8L460.9,35.1L456.6,35.2L450.6,35.4L452.4,36.9L457.3,43L462,48.6L462.7,57.5L463.2,63.2L463.8,71.2L464.1,75.9L475.6,76.4L488.8,76.8L504.8,77.4L518.7,78L520.2,77.9L522.6,77.3L524.1,76.4L525.2,76.5L525.3,78.4L525,80.8L525,83.7L521,89.1L520.8,91L521.4,98.3L522.8,104.1L523.5,109.5L525.1,111.2L529.8,114L537,119.2L539.8,120L542.2,119.2L543.7,121.4L544,124.8L548,134.5L550.4,140.6L551.6,142.7L553.5,143.9L553.2,144.6L551.6,145L550.9,146.1L548.7,153L545.8,162L543.9,168.5L545.6,168.5L545.7,170.3L546.1,173L543.9,173.4L543.3,174.3L540.8,179.5L537.6,186.4L534.3,193.5L532.3,197.8L535.6,200.9L541.3,206.1L540.4,207.6L538,208.3L536,208.8L534.4,210.8L533.6,212.2L531.3,212.7L532,206.8L531.3,201.6L530.7,200.4L520.9,194.3L512,188.7L500.4,181.6L485.4,181.7L469.8,181.9L455,185.2L440.4,188.4L433.5,189.8L419.6,192.9L411.4,194.3L409.3,200L406.2,208.8L402.9,213.9L399.3,219.3L394.2,226.8L394.2,236L394.2,244.8L390.4,257.1L387.4,267.6L384.4,277.9L382.4,284.8L381.7,286.7L381.2,286.1L378.6,284L376.2,280L375.6,278.2L375.2,278.2L361,278.2L347.5,278.4L346.2,279.2L344.1,279.2L342.7,278.4L341.4,278.5L339.3,279.3L337.5,280.8L332.2,291.4L329.7,295.9L327.8,300L326.4,306.9L325.9,308.1L324.2,305.7L321.8,299.3L320.7,295.7L319.2,291.6L316.5,286.5L313.3,284.9L311.4,284.4L308.6,283.4L303.6,282.2L301.4,281.9L287.1,281.8L286,281.7L280.5,282.2L277.6,281.8L274.6,279L268,273.9L266.7,272.3L264.2,271.2L262.6,271.1L261.8,272.1L260.6,276.4L259.3,280.2L257.8,282.3L253.2,283.9L248.7,285.6L246.3,286L245,287.9L244.4,290.6L243.3,293L237,296.6L235.5,298.1L234.8,301.7L231.3,306.1L230.1,307.8L224.6,309.1L217.3,310.4L213.1,310.3L210.2,310L209.4,309.2L207.3,307.9L207.1,306.5L207,304.5L207.6,300.9L207.3,296L205,290.2L205.2,288.4L204.9,285.6L203.7,280.3L200.7,277.6L200,273.2L199.6,269.4L197.1,264.5L196.8,258.4L196.8,253.1L192.9,247.1L188.8,240.5L185.6,239.7L184.8,238.9L184.4,237.1L184.3,234.2L184.5,232.4L187,229.6L187.2,229.2L186.7,228.6L180.2,224.3L178.5,223.1L178,221.6L178,220.3L179.6,218.8L180.4,217.8L178.9,214.8L179,212.1L178,210.9L178.2,210L179.1,209.3L183.3,208.4L184.6,205.6L184.6,203.4L184,201.7L180.1,197.6L180.1,196.9L184.2,191.3L187.2,187.5L187.9,186.7L187.6,185.9L186.9,184.9L185.1,183.5L182.6,181.9L180.7,180L178,177.2L174.7,174.8L172.3,172.4L171.1,170.4L171.1,168.3L170.7,164.8L169.2,159.4L168.7,155.6L168,151.5L167.4,148.8L166.9,146.2L165.8,143.4L165.2,141.4L166,139.9L167,138.8L166.9,138.1L160.6,135.1L159.6,134.3L158.1,128.3L153.6,123L153,119L153,119L153,117.4L152.6,114.9L151.2,113L149.1,111.7L148.5,110L149.1,108.3L153.2,105L155.4,104.4L156,102.8L157.3,101.4L161.1,96.5L163.4,93.3L165.6,91.4L168.2,90L169.3,88.9L168.7,85.5L168.9,83.1L169.8,81.7L172.4,80.1L174.8,78.9L175.3,78.3L175,77.4L172.9,75.7L168.4,74.1L165.6,74.3L163.8,72.9L162.8,71.8L156.9,57.5L156,54.1L156.1,52.8L159.9,45.8L161.5,43.5L164.2,40.2L163.8,38.8L159,33.3L157.5,30.7L157.5,28.1L158,24.9L160.8,23.3L161.6,20.6L162.2,18.1L163.4,17.3L164.6,15.8L166,13.8L168.2,11.9L169.5,10.5L169.9,6.7L171,5.6L174,4.4L174.3,3.4L173.6,0.8L172,-1.9L170.8,-3.3L169.3,-10L167.5,-13.3L168.2,-14.6L169.4,-16.4L170.6,-19.7L170.6,-20L408.4,-20Z","AR":"M141.2,580L141.2,579.9L139.2,579.3L138,578.3L138.4,575.9L139.2,570.4L139,566.4L137.2,557.9L135.8,549.4L136.8,546.5L140,542.7L142.4,540.9L142.9,538.7L145.3,528.8L145.5,523.4L147.1,520.3L148.2,514.7L152.5,509.9L153.7,506.6L155.5,506.3L156.3,505.3L158.6,501.7L161.6,498L164.2,496.2L164.8,493.3L166,489.4L168.6,482.9L170,478.3L171.9,476.7L174.2,470.7L175.2,467.2L177.7,465.8L179.7,465.4L181.6,467L183.6,466.7L185.5,464.6L189.8,463.3L191.8,462.5L192.7,460.5L192.7,456.9L190.9,454.3L187.2,449.1L183.9,443.5L183.6,441.7L183.6,439.8L184.2,437.3L185.7,434.5L189.6,429.9L189.1,426.7L186.3,414.6L185.2,411.4L183.3,405.2L183.6,402.8L185.4,396L186.8,393.3L189,392.8L190.2,391.9L190.5,390.7L189.1,389.2L188.5,387.3L187.8,384.5L185.7,383.6L184.6,381.3L184.6,378L186.4,373.7L188.5,372.5L189.2,370.6L191.4,368.9L193.4,367.5L195,365L201.8,361.9L207.1,359.5L217.6,355L224.8,351.9L225.4,349.8L226,348.3L229.4,337.3L233.7,323.2L236.4,314.4L230.1,307.8L231.3,306.1L234.8,301.7L235.5,298.1L237,296.6L243.3,293L244.4,290.6L245,287.9L246.3,286L248.7,285.6L253.2,283.9L257.8,282.3L259.3,280.2L260.6,276.4L261.8,272.1L262.6,271.1L264.2,271.2L266.7,272.3L268,273.9L274.6,279L277.6,281.8L280.5,282.2L286,281.7L287.1,281.8L301.4,281.9L303.6,282.2L308.6,283.4L311.4,284.4L313.3,284.9L316.5,286.5L319.2,291.6L320.7,295.7L321.8,299.3L324.2,305.7L325.9,308.1L326.4,306.9L327.8,300L329.7,295.9L332.2,291.4L337.5,280.8L339.3,279.3L341.4,278.5L342.7,278.4L344.1,279.2L346.2,279.2L347.5,278.4L361,278.2L375.2,278.2L375.6,278.2L376.2,280L378.6,284L381.2,286.1L381.7,286.7L382.5,287.7L382.5,288.7L385.3,290.8L390.9,294L396.2,300.3L401.1,309.6L405.7,316.4L410,320.9L414,324.1L417.7,325.9L419.6,327.4L419.8,328.5L423.2,330.9L429.7,334.5L433.9,338.1L435.6,341.7L442,345.5L453.2,349.3L461.2,351.2L466.3,351L473.6,354.1L483.1,360.4L488.8,364.8L490.9,367.3L497.1,371.2L512.5,379.4L519.3,381.5L522.6,383.4L524.5,385.8L526.4,386.5L528.2,385.6L532.2,386.4L538,389.1L542.6,392.3L548.5,399.4L550.4,402.2L551.2,404.7L551,407L549.1,409.4L545.8,411.9L544.9,413L544.8,414L543.9,416.2L541.2,420.8L540.4,422.9L540.3,424.5L538.5,426.2L534,429.4L533,430.9L532.8,432.6L532.2,433.6L531.6,434L530.6,435.6L529.9,438.4L529.9,442L530.4,446.3L530.2,447.6L529.3,448.4L528.7,449.4L528.4,451.4L527.6,452.9L526,453.9L525.6,454.9L525.9,456.1L524.8,457.4L522.1,458.5L520.5,460.3L519.9,462.6L518.4,464.6L516.1,466.4L515.2,468.8L516.6,473.2L531.1,471.7L543,473.4L557,477.6L566.2,479.1L570.9,477.8L574.3,478L576.4,479.7L579.4,480L583.2,479L586.3,479.7L588.8,482.2L591,481.6L593,477.9L595.3,475.2L597.9,473.6L601,473L605,473.7L608,475L610.3,477.1L612.8,477L615.6,474.9L616.9,472.2L616.8,469.3L617.8,467.1L620.1,465.8L621.7,464.1L622.4,461.8L625.2,460.5L629.7,460L632.1,458.9L632.4,457.2L633.7,455.7L636.2,454.3L637.9,452.5L638.8,450.4L640.4,449L642.4,448.5L644.8,444L647.4,435.7L648.9,424.5L649.5,408.5L652,408.5L653.2,409.7L655.2,410.3L657.2,409L658.9,408.4L661.6,408.3L663.1,406.8L664.9,406.6L666.1,407.4L667.2,408.4L669.6,408.6L671.5,411.2L673.6,412L674.5,414.9L675.9,422.7L678.4,427.3L681,432.6L681.1,434.9L679.6,437.3L679.4,440.7L678.6,449L678.2,452.1L679,454.2L679.4,457.1L678.1,460.7L675.4,466L672.8,467.4L672.2,467.5L668.7,470.6L666.2,471.8L664.8,471L663.2,472.3L661.3,475.8L659.1,477.3L655,478.2L653.8,478.6L651.6,478.5L649.5,479.4L647.8,481.2L646,481.9L644.1,481.4L642.3,482.1L640.8,483.9L639.9,485.9L639.7,488.1L638.1,489.5L635.4,490.3L634.4,491.4L634.5,492.9L633.3,494.1L628.5,495.2L625.2,497.4L623,500.5L620.7,502.4L617.2,503.6L612.4,506.8L611.8,508.7L613.6,510.5L614.2,512.1L613.8,513.5L612.3,513.7L609.8,512.7L608,512.4L607,513.1L606.4,514.2L606.6,515.8L605.6,517L603.8,517.6L602.7,518.9L602.2,521L600,523.7L595.8,527L592.6,531.3L590.2,536.9L587.5,540.5L584.4,542.3L582.1,544.7L581,548L577.6,552.9L572,559.7L567.1,564.4L562.5,566.9L560,569.8L559.4,573L556.5,576.6L552.1,580L141.2,580Z"}};
+</script>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NS="http://www.w3.org/2000/svg";
+const el=(tag,a,...k)=>{const n=document.createElement(tag);if(a)for(const[x,v]of Object.entries(a)){if(v==null||v===false)continue;if(x==="class")n.className=v;else if(x==="style")n.style.cssText=v;else if(x.startsWith("on"))n.addEventListener(x.slice(2),v);else if(x==="text")n.textContent=v;else if(x==="html")n.innerHTML=v;else n.setAttribute(x,v===true?"":v);}for(const c of k.flat())if(c!=null&&c!==false)n.append(c.nodeType?c:document.createTextNode(String(c)));return n;};
+const sv=(tag,a,...k)=>{const n=document.createElementNS(NS,tag);if(a)for(const[x,v]of Object.entries(a)){if(v==null)continue;if(x==="text")n.textContent=v;else if(x.startsWith("on"))n.addEventListener(x.slice(2),v);else n.setAttribute(x,v);}for(const c of k.flat())if(c)n.append(c);return n;};
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,4000);}
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ============ Navegação ============ */
+const ICONS={
+ inicio:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ mapa:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+ curiosidades:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z"/>',
+ quiz:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+ sobre:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'
+};
+const VIEWS=[["inicio","Início"],["mapa","Mapa"],["curiosidades","Curiosidades"],["quiz","Quiz"],["sobre","Sobre"]];
+for (const host of [$("#navtop"),$("#navbot")]) VIEWS.forEach(([id,nm])=>host.append(el("button",{"data-go":id,html:`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[id]}</svg><span>${nm}</span>`})));
+function go(v,opts={}){
+  if(!VIEWS.some(x=>x[0]===v)) v="inicio";
+  $$("[data-view]").forEach(s=>{ s.hidden = s.dataset.view!==v; });
+  $$(".navtop button,.navbot button").forEach(b=>{ if(b.dataset.go===v) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  try{history.replaceState(null,"","#"+v);}catch(_){}
+  window.scrollTo({top:0});
+  if (v==="mapa"){ requestAnimationFrame(()=>{ Map.resize(); if(opts.tour) Map.play(); }); } else Map.pause();
+  if (v==="curiosidades") renderCur();
+  if (v==="quiz") Rank.render();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]"); if(b){ go(b.dataset.go,{tour:!!b.dataset.tour}); }});
+
+/* ============ Geografia ============ */
+const M=MAPDATA;
+const P=(lon,lat)=>{const l=lon*Math.PI/180,f=lat*Math.PI/180;return [M.scale*l+M.tx, -M.scale*Math.log(Math.tan(Math.PI/4+f/2))+M.ty];};
+const CC={BR:{nm:"Brasil",c:"var(--br)"},PY:{nm:"Paraguai",c:"var(--py)"},AR:{nm:"Argentina",c:"var(--ar)"},CL:{nm:"Chile",c:"var(--cl)"}};
+const TYPES={cidade:"Cidade",fronteira:"Fronteira",porto:"Porto",natureza:"Natureza"};
+const ROUTE=[[-54.62,-20.47],[-54.96,-20.93],[-55.83,-21.14],[-56.14,-21.48],[-56.9,-21.62],[-57.5,-21.72],[-57.88,-21.70],[-57.93,-21.67],[-58.6,-21.95],[-59.4,-22.3],[-59.85,-22.38],[-60.05,-22.36],[-60.62,-22.03],[-61.5,-22.18],[-62.2,-22.3],[-62.55,-22.35],[-62.62,-22.38],[-63.2,-22.46],[-63.80,-22.52],[-64.05,-23.1],[-64.5,-23.7],[-65.0,-24.05],[-65.30,-24.19],[-65.42,-23.95],[-65.50,-23.74],[-65.9,-23.6],[-66.37,-23.40],[-67.03,-23.24],[-67.6,-23.0],[-68.20,-22.91],[-68.93,-22.46],[-69.4,-22.8],[-70.0,-23.3],[-70.40,-23.65]];
+const BRANCHES=[ [[-65.30,-24.19],[-65.36,-24.5],[-65.41,-24.79]], [[-68.93,-22.46],[-69.4,-21.6],[-69.9,-20.9],[-70.15,-20.21]], [[-54.62,-20.47],[-53.3,-21.8],[-51.4,-22.3],[-49.0,-22.9],[-47.3,-23.5],[-46.33,-23.96]] ];
+const PARAGUAI=[[-57.65,-16.2],[-57.6,-17.4],[-57.55,-18.5],[-57.7,-19.2],[-57.8,-20.0],[-58.1,-20.6],[-57.95,-21.2],[-57.9,-21.69],[-57.85,-22.1],[-57.6,-22.6],[-57.43,-23.4],[-57.4,-24.0],[-57.63,-25.28],[-58.2,-26.2],[-58.6,-27.3]];
+const PILCO=[[-64.9,-20.8],[-63.7,-21.3],[-62.9,-22.0],[-62.6,-22.36],[-61.5,-23.0],[-60.2,-24.0],[-58.8,-24.8],[-57.7,-25.28]];
+const STOPS=[
+ {id:"cg",nm:"Campo Grande",cc:"BR",t:"cidade",lon:-54.62,lat:-20.47,roads:["BR-060","BR-267"],lbl:"r",
+  d:"Capital de Mato Grosso do Sul e ponto de partida brasileiro do corredor. É conhecida como Cidade Morena por causa da cor avermelhada do solo.",
+  f:["Centro logístico do agronegócio sul-mato-grossense","Daqui a rota segue pelas BR-060 e BR-267 até a fronteira","Ligação com o Atlântico pelos portos de Santos e Paranaguá"]},
+ {id:"pm",nm:"Porto Murtinho",cc:"BR",t:"fronteira",lon:-57.88,lat:-21.70,roads:["BR-267"],lbl:"t",
+  d:"Cidade às margens do Rio Paraguai, no Pantanal sul. Aqui fica a ponte internacional da rota, que liga o Brasil a Carmelo Peralta.",
+  f:["Ponte com 1.294 m de extensão e 20 m de largura","Entrega prevista para o segundo semestre de 2026","Previsão inicial de cerca de 250 caminhões por dia"]},
+ {id:"cp",nm:"Carmelo Peralta",cc:"PY",t:"fronteira",lon:-57.93,lat:-21.67,roads:["PY-15"],lbl:"b",
+  d:"Primeira cidade paraguaia do corredor, no departamento de Alto Paraguai. Daqui começa a Ruta PY-15, chamada oficialmente de Corredor Bioceânico.",
+  f:["Início da PY-15, com cerca de 530 km até Pozo Hondo","Porta de entrada para o Chaco paraguaio"]},
+ {id:"lp",nm:"Loma Plata",cc:"PY",t:"cidade",lon:-59.85,lat:-22.38,roads:["PY-15"],lbl:"t",
+  d:"Coração das colônias menonitas do Chaco, fundadas por imigrantes a partir de 1927. A região é conhecida pela produção de leite e carne em cooperativas.",
+  f:["Trecho Carmelo Peralta–Loma Plata (cerca de 275 km) inaugurado em 2022","Muitos moradores falam o plautdietsch, um dialeto alemão"]},
+ {id:"me",nm:"Mariscal Estigarribia",cc:"PY",t:"cidade",lon:-60.62,lat:-22.03,roads:["PY-15"],lbl:"t",
+  d:"Leva o nome do marechal José Félix Estigarribia, comandante paraguaio na Guerra do Chaco (1932–1935) contra a Bolívia. É um centro de serviços no meio do Chaco seco.",
+  f:["Início do trecho em pavimentação até Pozo Hondo","Clima quente e seco, com vegetação de floresta espinhosa"]},
+ {id:"ph",nm:"Pozo Hondo",cc:"PY",t:"fronteira",lon:-62.55,lat:-22.35,roads:["PY-15"],lbl:"t",
+  d:"Última parada paraguaia, às margens do Rio Pilcomayo, perto do ponto onde se encontram as fronteiras de Paraguai, Argentina e Bolívia.",
+  f:["Trecho Mariscal Estigarribia–Pozo Hondo com pavimentação prevista para 2026","Fronteira com a Argentina"]},
+ {id:"ml",nm:"Misión La Paz",cc:"AR",t:"fronteira",lon:-62.62,lat:-22.38,roads:[],lbl:"b",
+  d:"Entrada argentina, na província de Salta, às margens do Pilcomayo. É uma região de comunidades indígenas wichí.",
+  f:["Primeira localidade argentina do corredor","Chaco argentino, quente e com pouca população"]},
+ {id:"tg",nm:"Tartagal",cc:"AR",t:"cidade",lon:-63.80,lat:-22.52,roads:[],lbl:"r",
+  d:"Cidade do norte de Salta, na borda das yungas, florestas úmidas de montanha. A partir daqui a rota segue para o sul e depois sobe rumo aos Andes.",
+  f:["Transição entre o Chaco seco e as yungas","Região de produção agrícola e de gás"]},
+ {id:"jj",nm:"San Salvador de Jujuy",cc:"AR",t:"cidade",lon:-65.30,lat:-24.19,roads:["RN-52"],lbl:"r",
+  d:"Capital da província de Jujuy e porta de entrada para a Quebrada de Humahuaca, Patrimônio Mundial da UNESCO desde 2003.",
+  f:["Perto dali, em Purmamarca, fica o Cerro de los Siete Colores","A Ruta Nacional 52 sobe até o Paso de Jama"]},
+ {id:"sa",nm:"Salta",cc:"AR",t:"cidade",lon:-65.41,lat:-24.79,roads:[],lbl:"r",branch:true,
+  d:"Conhecida como “Salta, la Linda” pela arquitetura colonial. Daqui parte o Tren a las Nubes, que chega a 4.220 m de altitude.",
+  f:["Ligada ao corredor por Jujuy","Um dos principais polos turísticos do noroeste argentino"]},
+ {id:"pj",nm:"Paso de Jama",cc:"CL",t:"fronteira",lon:-67.03,lat:-23.24,roads:["RN-52","CH-27"],lbl:"t",border:"AR/CL",
+  d:"Passagem de fronteira entre Argentina e Chile a cerca de 4.200 m de altitude, no alto da Cordilheira dos Andes. No caminho, a estrada cruza as Salinas Grandes e a vila de Susques.",
+  f:["Ar rarefeito: motoristas precisam se adaptar à altitude","A água ferve a cerca de 86 °C nessa altura","Paisagem da Puna, com vicunhas e flamingos"]},
+ {id:"sp",nm:"San Pedro de Atacama",cc:"CL",t:"cidade",lon:-68.20,lat:-22.91,roads:["CH-27"],lbl:"t",
+  d:"Vila no deserto do Atacama, um dos lugares mais secos do planeta. O céu limpo atrai grandes observatórios astronômicos, como o ALMA.",
+  f:["Destino turístico com gêiseres, salares e vales de areia","Primeira parada chilena depois da descida dos Andes"]},
+ {id:"ca",nm:"Calama",cc:"CL",t:"cidade",lon:-68.93,lat:-22.46,roads:[],lbl:"r",
+  d:"Cidade mineira ao lado de Chuquicamata, uma das maiores minas de cobre a céu aberto do mundo. O Chile é o maior produtor de cobre do planeta.",
+  f:["Centro de serviços da mineração","Daqui a rota se divide para Antofagasta e Iquique"]},
+ {id:"an",nm:"Antofagasta",cc:"CL",t:"porto",lon:-70.40,lat:-23.65,roads:[],lbl:"l",
+  d:"Principal porto de destino no Oceano Pacífico. Perto da cidade fica La Portada, um arco natural de rocha no mar, e o Trópico de Capricórnio passa logo ao norte.",
+  f:["Saída para os mercados da Ásia","Junto com Mejillones, forma o principal complexo portuário do norte chileno"]},
+ {id:"iq",nm:"Iquique",cc:"CL",t:"porto",lon:-70.15,lat:-20.21,roads:[],lbl:"l",branch:true,
+  d:"Porto alternativo no norte do Chile, com a Zona Franca de Iquique (ZOFRI), uma das maiores áreas de livre comércio da América do Sul.",
+  f:["Ligado ao corredor a partir de Calama","Cidade entre o deserto e o mar"]},
+ {id:"st",nm:"Porto de Santos",cc:"BR",t:"porto",lon:-46.33,lat:-23.96,roads:[],lbl:"b",branch:true,
+  d:"Maior porto do Brasil e referência do lado Atlântico. Hoje, grande parte das exportações do Centro-Oeste para a Ásia sai por aqui e dá a volta pelo mar.",
+  f:["Representa a saída atlântica do corredor","Com a rota, parte da carga pode seguir direto para o Pacífico"]}
+];
+const MINOR=new Set(["cp","ml","sp","tg"]), MID=new Set(["lp","me","ph","jj","sa","ca"]);
+const REGIONS=[
+ {id:"pantanal",nm:"Pantanal",lon:-57.1,lat:-19.2,rx:1.4,ry:1.9,c:"#37C08A",d:"Uma das maiores áreas úmidas continentais do planeta, Patrimônio Natural da Humanidade pela UNESCO. Abriga onças-pintadas, jacarés e o tuiuiú, ave símbolo da região.",f:["A rota passa pelo Pantanal sul, perto de Porto Murtinho","Mais tráfego exige cuidado com atropelamento de animais"]},
+ {id:"chaco",nm:"Gran Chaco",lon:-61.0,lat:-22.9,rx:2.8,ry:1.6,c:"#9BC53D",d:"Segundo maior bioma florestal da América do Sul, depois da Amazônia. É quente, seco e tem uma das maiores taxas de desmatamento do continente.",f:["Terra de povos indígenas como os wichí, nivaclé e ayoreo","Floresta seca com quebrachos e cactos"]},
+ {id:"puna",nm:"Puna e Andes",lon:-66.6,lat:-23.5,rx:1.1,ry:1.8,c:"#F0A23A",d:"Planalto acima de 3.500 m, com salares, lagoas salgadas e muito vento. As Salinas Grandes ficam no caminho da rota.",f:["Faz parte do “triângulo do lítio”, metal usado em baterias","Temperaturas que mudam muito entre o dia e a noite"]},
+ {id:"atacama",nm:"Deserto do Atacama",lon:-69.2,lat:-22.8,rx:.9,ry:1.8,c:"#E07A5F",d:"O deserto não polar mais seco do mundo. Há lugares onde quase nunca chove, o que faz do Atacama um dos melhores céus para observar estrelas.",f:["Usado pela NASA para testar robôs de Marte","Rico em cobre, lítio e nitrato"]}
+];
+const LABELS=[["BRASIL",-52.2,-18.4],["PARAGUAI",-58.2,-23.6],["ARGENTINA",-63.2,-26.7],["BOLÍVIA",-63.6,-17.9],["CHILE",-70.6,-26.8]];
+
+/* ============ Hero map ============ */
+(function hero(){
+  const svg=sv("svg",{viewBox:`0 0 ${M.W} ${M.H}`,"aria-hidden":"true"});
+  svg.append(defsGrad("hg"));
+  for(const [k,d] of Object.entries(M.countries)) svg.append(sv("path",{d,class:"country"+(CC[k]?" on":"")}));
+  const line=ROUTE.map(p=>P(...p)).map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1)).join("");
+  const br=BRANCHES[2].map(p=>P(...p)).map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1)).join("");
+  svg.append(sv("path",{d:br,class:"branch"}));
+  svg.append(sv("path",{d:line,class:"route-glow",stroke:"url(#hg)"}), sv("path",{d:line,class:"route",stroke:"url(#hg)",style:"stroke:url(#hg)"}), sv("path",{d:line,class:"route-flow"}));
+  [["Campo Grande",-54.62,-20.47,"var(--br)"],["Antofagasta",-70.4,-23.65,"var(--cl)"],["Santos",-46.33,-23.96,"var(--muted)"]].forEach(([n,lo,la,c])=>{
+    const [x,y]=P(lo,la); svg.append(sv("circle",{cx:x,cy:y,r:7,fill:"var(--bg)",stroke:c,"stroke-width":3}), sv("text",{x:x,y:y-14,"text-anchor":"middle",fill:"var(--ink)","font-weight":"700","font-size":"17",style:"paint-order:stroke;stroke:var(--sea);stroke-width:5px",text:n}));
+  });
+  svg.append(sv("text",{x:P(-72.5,-20)[0],y:P(-72.5,-20)[1],class:"ocean",transform:`rotate(-90 ${P(-72.5,-20)[0]} ${P(-72.5,-20)[1]})`,"text-anchor":"middle",text:"PACÍFICO"}));
+  svg.append(sv("text",{x:P(-46.2,-26.3)[0],y:P(-46.2,-26.3)[1],class:"ocean","text-anchor":"middle",text:"ATLÂNTICO"}));
+  if(!reduce){ const pth=svg.querySelector(".route"); const dot=sv("circle",{r:8,fill:"var(--accent)",stroke:"var(--bg)","stroke-width":3}); svg.append(dot);
+    let t0=null; const loop=ts=>{ if(t0==null) t0=ts; const L=pth.getTotalLength(); const p=pth.getPointAtLength(((ts-t0)/9000%1)*L); dot.setAttribute("cx",p.x); dot.setAttribute("cy",p.y); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+  $("#hero-map").append(svg);
+})();
+function defsGrad(id){
+  const [x1]=P(-54.6,-20), [x2]=P(-70.4,-23);
+  return sv("defs",null, sv("linearGradient",{id,gradientUnits:"userSpaceOnUse",x1,y1:0,x2,y2:0},
+    sv("stop",{offset:"0","stop-color":"var(--r-start)"}), sv("stop",{offset:".55","stop-color":"var(--r-mid)"}), sv("stop",{offset:"1","stop-color":"var(--r-end)"})));
+}
+
+/* ============ Mapa interativo ============ */
+const Map=(function(){
+  const svg=$("#map"), stage=$("#stage");
+  let vb={x:0,y:0,w:M.W,h:M.H}, sel=null, filt={cidade:true,fronteira:true,porto:true,natureza:true};
+  svg.append(defsGrad("rg"));
+  svg.append(sv("rect",{x:-2000,y:-2000,width:6000,height:5000,fill:"var(--sea)"}));
+  const gC=sv("g"); for(const [k,d] of Object.entries(M.countries)) gC.append(sv("path",{d,class:"country"+(CC[k]?" on":"")})); svg.append(gC);
+  const pathOf=pts=>pts.map(p=>P(...p)).map((p,i)=>(i?"L":"M")+p[0].toFixed(2)+","+p[1].toFixed(2)).join("");
+  const gLab=sv("g"); LABELS.forEach(([t,lo,la])=>{const[x,y]=P(lo,la); gLab.append(sv("text",{x,y,class:"clabel",text:t}));});
+  const [ox,oy]=P(-72.4,-24); gLab.append(sv("text",{x:ox,y:oy,class:"ocean",transform:`rotate(-90 ${ox} ${oy})`,"text-anchor":"middle",text:"OCEANO PACÍFICO"}));
+  const [ax,ay]=P(-46.5,-26.6); gLab.append(sv("text",{x:ax,y:ay,class:"ocean","text-anchor":"middle",text:"OCEANO ATLÂNTICO"}));
+  svg.append(gLab);
+  const gRiv=sv("g"); gRiv.append(sv("path",{d:pathOf(PARAGUAI),class:"river"}), sv("path",{d:pathOf(PILCO),class:"river"}));
+  let [rx,ry]=P(-57.5,-24.3); gRiv.append(sv("text",{x:rx+6,y:ry,class:"rlabel",text:"Rio Paraguai"}));
+  [rx,ry]=P(-61.2,-23.35); gRiv.append(sv("text",{x:rx,y:ry,class:"rlabel",text:"Rio Pilcomayo"}));
+  svg.append(gRiv);
+  const [tx1,ty]=P(-80,-23.44), [tx2]=P(-40,-23.44);
+  const gTr=sv("g"); gTr.append(sv("line",{x1:tx1,x2:tx2,y1:ty,y2:ty,class:"tropic"})); const[tlx]=P(-53.6,-23.44); gTr.append(sv("text",{x:tlx,y:ty-5,class:"tlabel",text:"Trópico de Capricórnio · 23°26′ S"})); svg.append(gTr);
+  const gReg=sv("g");
+  REGIONS.forEach(r=>{ const [cx,cy]=P(r.lon,r.lat); const [ex]=P(r.lon+r.rx,r.lat), [,ey]=P(r.lon,r.lat-r.ry);
+    const g=sv("g",{class:"region",tabindex:"0",role:"button","aria-label":r.nm,onclick:()=>select({...r,t:"natureza",region:true}),onkeydown:e=>{if(e.key==="Enter")select({...r,t:"natureza",region:true});}},
+      sv("ellipse",{cx,cy,rx:ex-cx,ry:ey-cy,fill:r.c}), sv("text",{x:cx,y:cy+4,text:r.nm}));
+    gReg.append(g); });
+  svg.append(gReg);
+  BRANCHES.forEach(b=>svg.append(sv("path",{d:pathOf(b),class:"branch"})));
+  const dRoute=pathOf(ROUTE);
+  svg.append(sv("path",{d:dRoute,class:"route-glow"}));
+  const route=sv("path",{d:dRoute,class:"route"}); svg.append(route);
+  svg.append(sv("path",{d:dRoute,class:"route-flow"}));
+  const gStops=sv("g"); const stopEls={};
+  STOPS.forEach(s=>{ const[x,y]=P(s.lon,s.lat); const c=CC[s.cc].c;
+    const off={r:[10,4,"start"],l:[-10,4,"end"],t:[0,-12,"middle"],b:[0,20,"middle"]}[s.lbl||"r"];
+    const g=sv("g",{class:"stop",style:`--c:${s.id==="pj"?"var(--accent)":c}`,tabindex:"0",role:"button","aria-label":s.nm,onclick:e=>{e.stopPropagation();select(s);},onkeydown:e=>{if(e.key==="Enter")select(s);}},
+      sv("circle",{cx:x,cy:y,r:9,class:"halo"}), sv("circle",{cx:x,cy:y,r:5,class:"dot"}),
+      sv("text",{x:x,y:y,"data-dx":off[0],"data-dy":off[1],"text-anchor":off[2],text:s.nm}));
+    stopEls[s.id]=g; gStops.append(g); });
+  svg.append(gStops);
+  const truck=sv("g",{class:"truck",visibility:"hidden"}, sv("circle",{r:11,fill:"var(--accent)",stroke:"var(--bg)","stroke-width":3}), sv("path",{d:"M-5 -3h6v6h-6zM1 -1h3l2 2v2h-5z",fill:"var(--accent-ink)"}));
+  svg.append(truck);
+
+  /* distância acumulada até cada parada principal */
+  const L=route.getTotalLength(); const KM=2400;
+  const mainStops=STOPS.filter(s=>!s.branch);
+  mainStops.forEach(s=>{ const [x,y]=P(s.lon,s.lat); let best=0,bd=1e9; for(let l=0;l<=L;l+=L/1500){const p=route.getPointAtLength(l);const d=(p.x-x)**2+(p.y-y)**2;if(d<bd){bd=d;best=l;}} s.at=best; });
+
+  /* lista e filtros */
+  const list=$("#stoplist");
+  STOPS.forEach((s,i)=>list.append(el("button",{role:"listitem","data-id":s.id,onclick:()=>{select(s);focusOn(s,2.8);}},
+    el("span",{class:"n",text:String(i+1).padStart(2,"0")}), el("span",{class:"nm",text:s.nm}), el("span",{class:"cc",style:`background:${CC[s.cc].c}`,text:s.cc}))));
+  const fbox=$("#filters");
+  [["cidade","Cidades","var(--ar)"],["fronteira","Fronteiras","var(--py)"],["porto","Portos","var(--r-end)"],["natureza","Biomas","var(--good)"]].forEach(([k,n,c])=>fbox.append(el("button",{class:"chip","aria-pressed":"true",onclick:e=>{filt[k]=!filt[k];e.currentTarget.setAttribute("aria-pressed",String(filt[k]));applyFilt();}},el("i",{style:`background:${c}`}),n)));
+  function applyFilt(){ STOPS.forEach(s=>stopEls[s.id].style.display=filt[s.t]?"":"none"); gReg.style.display=filt.natureza?"":"none"; }
+
+  /* painel de info */
+  function info(s){
+    const box=$("#info"); box.replaceChildren();
+    if(!s){ box.append(el("span",{class:"tag",html:'<i style="background:var(--accent)"></i>Comece por aqui'}), el("h3",{text:"Explore a rota"}), el("p",{class:"muted",text:"Toque em uma cidade, em um bioma ou aperte ▶ para viajar de Campo Grande até Antofagasta, parada por parada."}),
+      el("div",{class:"fact",html:"<b>DICA</b>No celular, use dois dedos para aproximar. No computador, use a roda do mouse."})); return; }
+    const c=s.region?s.c:CC[s.cc].c;
+    box.append(el("span",{class:"tag",html:`<i style="background:${c}"></i>${s.region?"Bioma":TYPES[s.t]}${s.cc?" · "+(s.border||CC[s.cc].nm):""}`}), el("h3",{text:s.nm}), el("p",{text:s.d}));
+    if(s.roads&&s.roads.length) box.append(el("div",{class:"roads"},s.roads.map(r=>el("span",{class:"shield",text:r}))));
+    (s.f||[]).forEach(f=>box.append(el("div",{class:"fact"},el("b",{text:"VOCÊ SABIA?"}),f)));
+  }
+  function select(s){
+    sel=s; Object.values(stopEls).forEach(g=>g.classList.remove("sel")); if(stopEls[s.id]) stopEls[s.id].classList.add("sel");
+    $$("#stoplist button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.id===s.id)));
+    list.querySelector(`[data-id="${s.id}"]`)?.scrollIntoView({block:"nearest",inline:"center",behavior:reduce?"auto":"smooth"});
+    info(s); apply();
+  }
+  info(null);
+
+  /* pan & zoom */
+  function apply(){
+    svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+    const rect=svg.getBoundingClientRect(); const k=vb.w/(rect.width||M.W)*Math.max(1,(rect.width||M.W)/M.W)*(M.W/(rect.width||M.W));
+    const kk=Math.max(vb.w/Math.max(rect.width,1), vb.h/Math.max(rect.height,1));
+    svg.style.setProperty("--k",kk.toFixed(4));
+    Object.entries(stopEls).forEach(([id,g])=>{ const [h,d,t]=g.children; h.setAttribute("r",9*kk); d.setAttribute("r",5.5*kk); t.setAttribute("dx",(+t.dataset.dx)*kk); t.setAttribute("dy",(+t.dataset.dy)*kk); t.style.display=(!g.classList.contains("sel")&&((MINOR.has(id)&&kk>0.5)||(MID.has(id)&&kk>1.05)))?"none":""; });
+    truck.setAttribute("data-k",kk); gReg.querySelectorAll("text").forEach(t=>t.style.display=kk>1.05?"none":"");
+  }
+  function fitRect(x0,y0,x1,y1,pad=.08){
+    const r=svg.getBoundingClientRect(); const ar=(r.width||M.W)/(r.height||M.H);
+    let w=(x1-x0)*(1+pad*2), h=(y1-y0)*(1+pad*2); if(w/h<ar) w=h*ar; else h=w/ar;
+    return {x:(x0+x1)/2-w/2, y:(y0+y1)/2-h/2, w, h};
+  }
+  function routeBox(){ const pts=STOPS.filter(s=>s.id!=="st").map(s=>P(s.lon,s.lat)); const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]); const x0=Math.min(...xs), x1=Math.max(...xs); return fitRect(x0-(x1-x0)*.06,Math.min(...ys),x1,Math.max(...ys),.1); }
+  let anim=null;
+  function animateTo(t,dur=650){
+    cancelAnimationFrame(anim); if(reduce||dur===0){vb=t;apply();return;}
+    const s={...vb}, t0=performance.now();
+    const step=now=>{ const p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3); vb={x:s.x+(t.x-s.x)*e,y:s.y+(t.y-s.y)*e,w:s.w+(t.w-s.w)*e,h:s.h+(t.h-s.h)*e}; apply(); if(p<1) anim=requestAnimationFrame(step); };
+    anim=requestAnimationFrame(step);
+  }
+  function focusOn(s,zoom=3){ const [x,y]=P(s.lon,s.lat); const b=routeBox(); const w=b.w/zoom,h=b.h/zoom; animateTo({x:x-w/2,y:y-h/2,w,h}); }
+  function zoomAt(f,cx,cy){ const nw=Math.min(M.W*2.2,Math.max(M.W/14,vb.w*f)); const r=nw/vb.w; vb={x:cx-(cx-vb.x)*r,y:cy-(cy-vb.y)*r,w:nw,h:vb.h*r}; apply(); }
+  const toSvg=(cx,cy)=>{const r=svg.getBoundingClientRect(); const s=Math.max(vb.w/r.width,vb.h/r.height); const ox=(r.width*s-vb.w)/2, oy=(r.height*s-vb.h)/2; return [vb.x-ox+(cx-r.left)*s, vb.y-oy+(cy-r.top)*s, s];};
+  svg.addEventListener("wheel",e=>{e.preventDefault(); stopFollow(); const [x,y]=toSvg(e.clientX,e.clientY); zoomAt(Math.exp(e.deltaY*0.0015),x,y);},{passive:false});
+  const ptrs=new Map_(); let last=null, moved=0;
+  function Map_(){ return new window.Map(); }
+  svg.addEventListener("pointerdown",e=>{ if(e.target.closest(".stop,.region")) return; svg.setPointerCapture(e.pointerId); ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); svg.classList.add("dragging"); moved=0; stopFollow(); });
+  svg.addEventListener("pointermove",e=>{
+    if(!ptrs.has(e.pointerId)) return; const prev=ptrs.get(e.pointerId); ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptrs.size===1){ const [,,s]=toSvg(0,0); vb.x-=(e.clientX-prev.x)*s; vb.y-=(e.clientY-prev.y)*s; moved+=Math.abs(e.clientX-prev.x)+Math.abs(e.clientY-prev.y); apply(); }
+    else if(ptrs.size===2){ const [a,b]=[...ptrs.values()]; const d=Math.hypot(a.x-b.x,a.y-b.y); if(last){ const [cx,cy]=toSvg((a.x+b.x)/2,(a.y+b.y)/2); zoomAt(last/d,cx,cy);} last=d; }
+  });
+  const up=e=>{ ptrs.delete(e.pointerId); if(ptrs.size<2) last=null; if(!ptrs.size) svg.classList.remove("dragging"); };
+  svg.addEventListener("pointerup",up); svg.addEventListener("pointercancel",up);
+  svg.addEventListener("dblclick",e=>{ const [x,y]=toSvg(e.clientX,e.clientY); zoomAt(.5,x,y); });
+  $("#z-in").onclick=()=>{stopFollow();zoomAt(.7,vb.x+vb.w/2,vb.y+vb.h/2);};
+  $("#z-out").onclick=()=>{stopFollow();zoomAt(1/.7,vb.x+vb.w/2,vb.y+vb.h/2);};
+  $("#z-fit").onclick=()=>{stopFollow();animateTo(routeBox());};
+
+  /* tour */
+  let playing=false, pos=0, raf=null, lastT=0, follow=true, pauseUntil=0, nextStop=0;
+  const SPEED=L/42000; // percorre em ~42 s + paradas
+  function stopFollow(){ follow=false; }
+  function setTruck(l){ const p=route.getPointAtLength(l); truck.setAttribute("transform",`translate(${p.x} ${p.y}) scale(${truck.getAttribute("data-k")||1})`); truck.setAttribute("visibility","visible");
+    $("#t-bar").style.width=(l/L*100)+"%"; $("#t-km").textContent="≈ "+Math.round(l/L*KM).toLocaleString("pt-BR")+" km"; return p; }
+  function frame(t){
+    if(!playing) return; const dt=Math.min(64,t-(lastT||t)); lastT=t;
+    if(t>=pauseUntil){
+      pos=Math.min(L,pos+SPEED*dt);
+      const ns=mainStops[nextStop]; if(ns && pos>=ns.at){ pos=ns.at; select(ns); nextStop++; pauseUntil=t+2600; }
+    }
+    const p=setTruck(pos);
+    if(follow){ const w=routeBox().w/2.6, h=routeBox().h/2.6; const tx=p.x-w/2, ty=p.y-h/2; vb={x:vb.x+(tx-vb.x)*.06,y:vb.y+(ty-vb.y)*.06,w:vb.w+(w-vb.w)*.06,h:vb.h+(h-vb.h)*.06}; apply(); }
+    if(pos>=L){ playing=false; setPlayIcon(); toast("Chegamos ao Pacífico! 🌊"); animateTo(routeBox(),1200); return; }
+    raf=requestAnimationFrame(frame);
+  }
+  function setPlayIcon(){ $("#t-play").innerHTML= playing?'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>'; $("#t-play").setAttribute("aria-label",playing?"Pausar":"Viajar pela rota"); }
+  function play(){ if(pos>=L){pos=0;nextStop=0;} if(pos===0){ nextStop=0; } playing=true; follow=true; lastT=0; setPlayIcon(); cancelAnimationFrame(raf); raf=requestAnimationFrame(frame); }
+  function pause(){ playing=false; setPlayIcon(); cancelAnimationFrame(raf); }
+  $("#t-play").onclick=()=>playing?pause():play();
+  function jump(dir){ pause(); let i=mainStops.findIndex(s=>s.at>pos+1); if(i<0) i=mainStops.length; i = dir>0? i : Math.max(0,i-2); i=Math.min(mainStops.length-1,i);
+    const s=mainStops[i]; pos=s.at; nextStop=i+1; setTruck(pos); select(s); focusOn(s,2.6); }
+  $("#t-next").onclick=()=>jump(1); $("#t-prev").onclick=()=>jump(-1);
+
+  let sized=false;
+  function resize(){ if(!sized){ vb=routeBox(); sized=true; } apply(); }
+  window.addEventListener("resize",()=>{ if(!$("[data-view=mapa]").hidden) apply(); });
+  return {resize,play,pause};
+})();
+
+/* ============ Curiosidades ============ */
+const CUR=[
+ {cat:"Geografia",c:"var(--r-end)",big:"2",unit:"oceanos",t:"Por que “bioceânica”?",b:"“Bi” significa dois. A rota liga o Oceano Atlântico, pelos portos brasileiros como Santos e Paranaguá, ao Oceano Pacífico, pelos portos de Antofagasta e Iquique, no Chile."},
+ {cat:"Ciência",c:"var(--accent)",big:"86 °C",unit:"água fervendo no Paso de Jama",t:"A água ferve mais cedo lá em cima",b:"A 4.200 m de altitude a pressão do ar é bem menor que ao nível do mar. Com menos pressão, a água ferve a cerca de 86 °C, e não a 100 °C. Por isso cozinhar macarrão demora mais nos Andes!"},
+ {cat:"Engenharia",c:"var(--br)",big:"1.294 m",unit:"de ponte sobre o Rio Paraguai",t:"A ponte que faltava",b:"A ponte entre Porto Murtinho e Carmelo Peralta tem mais de 1,2 km e 20 m de largura. Ela foi financiada pelo Paraguai com recursos de Itaipu e tem entrega prevista para o segundo semestre de 2026."},
+ {cat:"Economia",c:"var(--good)",big:"2 sem.",unit:"a menos até a Ásia",t:"Atalho para a China",b:"Hoje, grande parte da soja e da carne do Centro-Oeste sai pelo Atlântico e dá uma enorme volta pelo mar até a Ásia. Saindo pelo Pacífico, a viagem pode ficar até duas semanas mais curta."},
+ {cat:"Geografia",c:"var(--accent)",big:"23°26′",unit:"latitude sul",t:"Corredor de Capricórnio",b:"A rota corre perto do Trópico de Capricórnio, a linha imaginária onde o Sol fica a pino no início do verão do hemisfério sul. Por isso ela também é chamada de Corredor de Capricórnio. Perto de Antofagasta há um monumento marcando o trópico."},
+ {cat:"Cultura",c:"var(--py)",big:"2",unit:"línguas oficiais no Paraguai",t:"Espanhol e guarani",b:"O Paraguai tem duas línguas oficiais: o espanhol e o guarani, uma língua indígena falada pela maior parte da população. Muitas palavras do português vêm do tupi-guarani, como “capivara” e “jacaré”."},
+ {cat:"Cultura",c:"var(--py)",big:"1927",unit:"chegada dos menonitas ao Chaco",t:"Colônias no meio do Chaco",b:"Imigrantes menonitas, de origem europeia, fundaram colônias no Chaco paraguaio a partir de 1927, como a de Loma Plata. Hoje a região é grande produtora de leite e carne, e muitos moradores ainda falam um dialeto alemão."},
+ {cat:"História",c:"var(--py)",big:"1932",unit:"início da Guerra do Chaco",t:"Uma guerra no caminho",b:"Entre 1932 e 1935, Paraguai e Bolívia lutaram pelo território do Chaco. A cidade de Mariscal Estigarribia leva o nome do comandante paraguaio dessa guerra."},
+ {cat:"Economia",c:"var(--cl)",big:"4",unit:"moedas diferentes",t:"Real, guarani e dois pesos",b:"Quem percorre a rota inteira usa quatro moedas: o real (Brasil), o guarani (Paraguai), o peso argentino e o peso chileno. Integrar as alfândegas e os pagamentos é um dos desafios do corredor."},
+ {cat:"Natureza",c:"#E07A5F",big:"Atacama",unit:"o deserto não polar mais seco",t:"Onde quase nunca chove",b:"Há áreas do Atacama onde a chuva é raríssima. O ar seco e o céu limpo fazem da região um dos melhores lugares do mundo para observatórios astronômicos, e o solo lembra o de Marte."},
+ {cat:"Economia",c:"var(--cl)",big:"Nº 1",unit:"produtor mundial de cobre",t:"O país do cobre",b:"O Chile é o maior produtor de cobre do mundo. Em Calama fica Chuquicamata, uma das maiores minas a céu aberto do planeta. O cobre está nos fios elétricos da sua casa."},
+ {cat:"Ciência",c:"var(--accent)",big:"Lítio",unit:"no caminho da rota",t:"O triângulo do lítio",b:"Argentina, Chile e Bolívia formam o “triângulo do lítio”, com grandes reservas nos salares da Puna, como as Salinas Grandes, que ficam no trajeto. O lítio é usado nas baterias de celulares e carros elétricos."},
+ {cat:"Natureza",c:"var(--br)",big:"Pantanal",unit:"Patrimônio Natural da Humanidade",t:"A rota começa num santuário",b:"O Pantanal é uma das maiores áreas úmidas do planeta, lar de onças-pintadas, jacarés e do tuiuiú. Mais caminhões na região exigem cuidados como passagens de fauna e fiscalização."},
+ {cat:"Cultura",c:"var(--ar)",big:"4.220 m",unit:"Tren a las Nubes",t:"Um trem nas nuvens",b:"Saindo de Salta, o Tren a las Nubes sobe até o viaduto La Polvorilla, a 4.220 m de altitude, um dos trens turísticos mais altos do mundo."}
+];
+let curCat="Todas", curBuilt=false;
+function renderCur(){
+  const cats=["Todas",...new Set(CUR.map(c=>c.cat))];
+  const tools=$("#cur-tools"); tools.replaceChildren(...cats.map(c=>el("button",{class:"chip","aria-pressed":String(c===curCat),text:c,onclick:()=>{curCat=c;renderCur();}})));
+  const grid=$("#cur-grid"); grid.replaceChildren();
+  CUR.filter(c=>curCat==="Todas"||c.cat===curCat).forEach((c,i)=>{
+    const card=el("button",{class:"card",style:`--c:${c.c};--i:${i}`,"aria-label":`${c.t}. Toque para ler`,onclick:()=>card.classList.toggle("flipped")},
+      el("div",{class:"inner"},
+        el("div",{class:"face front"}, el("span",{class:"cat",text:c.cat}), el("div",{class:"big",html:`${c.big}<small></small>`}), el("div",{class:"ttl"}, el("span",{text:c.t}), el("span",{class:"turn",text:"virar ↻"}))),
+        el("div",{class:"face back"}, el("span",{class:"cat",style:`font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:${c.c}`,text:c.cat}), el("h3",{text:c.t}), el("p",{text:c.b}), el("span",{class:"src",text:"Toque para voltar"}))));
+    card.querySelector(".big small").textContent=c.unit;
+    if(!reduce){
+      card.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse") return; const r=card.getBoundingClientRect(); const px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height; const inner=card.firstChild; inner.style.setProperty("--ry",((px-.5)*14)+"deg"); inner.style.setProperty("--rx",((.5-py)*14)+"deg"); card.querySelector(".front").style.setProperty("--mx",px*100+"%"); card.querySelector(".front").style.setProperty("--my",py*100+"%"); });
+      card.addEventListener("pointerleave",()=>{ const inner=card.firstChild; inner.style.setProperty("--ry","0deg"); inner.style.setProperty("--rx","0deg"); });
+    }
+    grid.append(card);
+  });
+}
+
+/* ============ Quiz ============ */
+const BANK=[
+ {q:"Quantos países a Rota Bioceânica atravessa?",o:["2","3","4","5"],a:2,e:"Brasil, Paraguai, Argentina e Chile."},
+ {q:"Qual rio a ponte de Porto Murtinho atravessa?",o:["Rio Paraná","Rio Paraguai","Rio Pilcomayo","Rio Miranda"],a:1,e:"A ponte liga Porto Murtinho (BR) a Carmelo Peralta (PY) sobre o Rio Paraguai."},
+ {q:"Por qual passagem a rota cruza a Cordilheira dos Andes?",o:["Paso de Jama","Paso Los Libertadores","Estreito de Magalhães","Paso Sico"],a:0,e:"O Paso de Jama liga a Argentina ao Chile a cerca de 4.200 m."},
+ {q:"Qual é a altitude aproximada do Paso de Jama?",o:["800 m","2.000 m","4.200 m","6.900 m"],a:2,e:"Cerca de 4.200 m acima do nível do mar."},
+ {q:"Quais são os portos chilenos de destino da rota?",o:["Santiago e Valparaíso","Antofagasta e Iquique","Lima e Callao","Punta Arenas e Arica"],a:1,e:"Antofagasta e Iquique, no norte do Chile (além de Mejillones)."},
+ {q:"O que significa o “bi” de bioceânica?",o:["Vida","Dois","Bilíngue","Bioma"],a:1,e:"Bi = dois: a rota liga os oceanos Atlântico e Pacífico."},
+ {q:"Em que região ficam as colônias menonitas, como Loma Plata?",o:["Pantanal","Chaco paraguaio","Deserto do Atacama","Puna argentina"],a:1,e:"Elas foram fundadas no Chaco paraguaio a partir de 1927."},
+ {q:"Qual deserto a rota atravessa no Chile?",o:["Saara","Atacama","Patagônia","Sonora"],a:1,e:"O Atacama, o deserto não polar mais seco do mundo."},
+ {q:"Qual linha imaginária passa perto da rota?",o:["Equador","Trópico de Câncer","Trópico de Capricórnio","Meridiano de Greenwich"],a:2,e:"Por isso ela também é chamada de Corredor de Capricórnio."},
+ {q:"Qual é a extensão aproximada da rota de Campo Grande a Antofagasta?",o:["≈ 800 km","≈ 2.400 km","≈ 5.000 km","≈ 9.000 km"],a:1,e:"Cerca de 2.400 km de estrada."},
+ {q:"Quais são as línguas oficiais do Paraguai?",o:["Espanhol e português","Espanhol e guarani","Guarani e quíchua","Só espanhol"],a:1,e:"Espanhol e guarani."},
+ {q:"No alto do Paso de Jama, a água ferve a aproximadamente:",o:["100 °C","110 °C","86 °C","60 °C"],a:2,e:"Com menos pressão do ar, a água ferve a cerca de 86 °C."},
+ {q:"Qual metal faz de Calama e do Chile referência mundial?",o:["Ouro","Ferro","Cobre","Alumínio"],a:2,e:"O Chile é o maior produtor de cobre do mundo; Chuquicamata fica ao lado de Calama."},
+ {q:"Qual o apelido de Campo Grande?",o:["Cidade Maravilhosa","Cidade Morena","Terra da Garoa","Cidade Sorriso"],a:1,e:"Por causa da cor avermelhada do solo."},
+ {q:"Como se chama a rodovia paraguaia do corredor?",o:["BR-267","PY-15","RN-52","CH-27"],a:1,e:"A Ruta PY-15 foi oficialmente nomeada Corredor Bioceânico em 2019."},
+ {q:"Qual bioma brasileiro a rota atravessa perto de Porto Murtinho?",o:["Amazônia","Caatinga","Pantanal","Pampa"],a:2,e:"O Pantanal, Patrimônio Natural da Humanidade."},
+ {q:"Qual metal usado em baterias é abundante nos salares da Puna?",o:["Lítio","Chumbo","Níquel","Estanho"],a:0,e:"Argentina, Chile e Bolívia formam o “triângulo do lítio”."},
+ {q:"Qual é o comprimento aproximado da ponte bioceânica?",o:["130 m","1,3 km","13 km","130 km"],a:1,e:"São 1.294 m sobre o Rio Paraguai."}
+];
+const TIME=15, NQ=10;
+let Q=null;
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function quizIntro(){
+  const p=$("#qpanel"); p.replaceChildren(
+    el("div",{class:"intro-q"},
+      el("span",{class:"eyebrow",text:"Como funciona"}),
+      el("h3",{style:"font-size:1.6rem",text:"10 perguntas · 15 segundos cada"}),
+      el("div",{class:"rules"},
+        el("div",null,el("b",{text:"100"}),el("span",{text:"pontos por acerto"})),
+        el("div",null,el("b",{text:"+50"}),el("span",{text:"bônus de rapidez"})),
+        el("div",null,el("b",{text:"×1,5"}),el("span",{text:"a partir de 3 acertos seguidos"}))),
+      el("div",{class:"field"},el("label",{for:"q-nome",text:"Seu apelido no ranking"}),el("input",{id:"q-nome",maxlength:"16",placeholder:"Ex.: Rafa do 2ºB",value:(()=>{try{return localStorage.getItem("rb-nome")||"";}catch(_){return "";}})()})),
+      el("div",{class:"field"},el("label",{for:"q-turma",text:"Sua turma"}),el("select",{id:"q-turma"},["1º ano","2º ano","3º ano","Professor(a)","Visitante"].map(t=>el("option",{text:t})))),
+      el("p",{class:"muted",style:"font-size:.85rem",text:"Use só um apelido, sem nome completo."}),
+      el("button",{class:"btn primary",style:"justify-self:start",onclick:start},"Começar quiz")));
+  try{ const t=localStorage.getItem("rb-turma"); if(t) $("#q-turma").value=t; }catch(_){}
+}
+function start(){
+  const nome=$("#q-nome").value.trim().replace(/\s+/g," ").slice(0,16);
+  if(nome.length<2){ toast("Escreva um apelido com pelo menos 2 letras."); $("#q-nome").focus(); return; }
+  const turma=$("#q-turma").value;
+  try{localStorage.setItem("rb-nome",nome);localStorage.setItem("rb-turma",turma);}catch(_){}
+  Q={nome,turma,qs:shuffle(BANK).slice(0,NQ).map(q=>{const idx=shuffle([0,1,2,3]);return {...q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a)};}),i:0,pts:0,ok:0,streak:0,best:0,hist:[],t0:0,timer:null,tempo:0};
+  ask();
+}
+function ask(){
+  const p=$("#qpanel"), q=Q.qs[Q.i];
+  const prog=el("div",{class:"qprog"},Q.qs.map((_,k)=>el("span",{class:k<Q.i?(Q.hist[k]?"ok":"no"):k===Q.i?"cur":""})));
+  const C=2*Math.PI*22;
+  const ring=sv("circle",{cx:26,cy:26,r:22,fill:"none",stroke:"var(--accent)","stroke-width":5,"stroke-linecap":"round","stroke-dasharray":C,"stroke-dashoffset":0});
+  const tnum=el("b",{text:String(TIME)});
+  const timer=el("div",{class:"timer"}, sv("svg",{width:52,height:52},sv("circle",{cx:26,cy:26,r:22,fill:"none",stroke:"var(--surface-2)","stroke-width":5}),ring), tnum);
+  const opts=el("div",{class:"opts"}, q.o.map((o,k)=>el("button",{class:"opt",onclick:()=>answer(k)}, el("span",{class:"l",text:"ABCD"[k]}), el("span",{text:o}))));
+  p.replaceChildren(
+    el("div",{class:"qtop"}, prog, timer),
+    el("div",{class:"scorebar"}, el("span",{class:"mono",text:`Pergunta ${Q.i+1}/${NQ}`}), el("span",{class:"mono",style:"color:var(--accent)",text:`${Q.pts} pts`}), Q.streak>=2?el("span",{text:`🔥 ${Q.streak} seguidas`}):null),
+    el("p",{class:"qq",text:q.q}), opts);
+  Q.t0=performance.now(); clearInterval(Q.timer);
+  Q.timer=setInterval(()=>{ const el_=(performance.now()-Q.t0)/1000, left=Math.max(0,TIME-el_); tnum.textContent=Math.ceil(left); ring.setAttribute("stroke-dashoffset",C*(1-left/TIME)); if(left<=5) ring.setAttribute("stroke","var(--bad)"); if(left<=0) answer(-1); },100);
+}
+function answer(k){
+  clearInterval(Q.timer); const q=Q.qs[Q.i], dt=(performance.now()-Q.t0)/1000; Q.tempo+=Math.min(TIME,dt);
+  const btns=$$("#qpanel .opt"); btns.forEach(b=>b.disabled=true);
+  const ok=k===q.a; Q.hist.push(ok);
+  btns[q.a].classList.add("ok"); if(k>=0&&!ok) btns[k].classList.add("no");
+  let ganho=0;
+  if(ok){ Q.ok++; Q.streak++; Q.best=Math.max(Q.best,Q.streak); ganho=100+Math.round(50*Math.max(0,(TIME-dt)/TIME)); if(Q.streak>=3) ganho=Math.round(ganho*1.5); Q.pts+=ganho;
+    $("#qpanel").append(el("div",{class:"pop",text:`+${ganho}`})); }
+  else Q.streak=0;
+  $("#qpanel").append(el("div",{class:"explain"}, el("strong",{text:ok?"Acertou! ":k<0?"Tempo esgotado. ":"Não foi dessa vez. "}), q.e),
+    el("button",{class:"btn primary",style:"justify-self:start",onclick:()=>{ Q.i++; if(Q.i<NQ) ask(); else fim(); }}, Q.i<NQ-1?"Próxima →":"Ver resultado"));
+  $("#qpanel .btn.primary").focus();
+}
+async function fim(){
+  const p=$("#qpanel"); const pct=Q.ok/NQ;
+  const medal=pct>=.9?"🏆":pct>=.7?"🥇":pct>=.5?"🥈":"🥉";
+  const msg=pct>=.9?"Especialista em Rota Bioceânica!":pct>=.7?"Mandou muito bem!":pct>=.5?"Bom caminho! Explore o mapa e tente de novo.":"Que tal ver as curiosidades e tentar outra vez?";
+  const status=el("p",{class:"muted",text:"Salvando no ranking…"});
+  p.replaceChildren(el("div",{class:"final"}, el("span",{class:"medal",text:medal}), el("span",{class:"pts",text:Q.pts.toLocaleString("pt-BR")}), el("span",{class:"eyebrow",text:"pontos"}),
+    el("h3",{text:msg}),
+    el("div",{class:"scorebar",style:"justify-content:center"}, el("span",{text:`✅ ${Q.ok}/${NQ} acertos`}), el("span",{text:`🔥 melhor sequência: ${Q.best}`}), el("span",{text:`⏱ ${Math.round(Q.tempo)} s`})),
+    status,
+    el("div",{style:"display:flex;gap:10px;flex-wrap:wrap;justify-content:center"}, el("button",{class:"btn primary",onclick:quizIntro},"Jogar de novo"), el("button",{class:"btn",onclick:()=>go("curiosidades")},"Ver curiosidades"))));
+  const r=await Rank.save({nome:Q.nome,turma:Q.turma,pts:Q.pts,ok:Q.ok,tempo:Math.round(Q.tempo),seq:Q.best});
+  status.textContent=r.msg;
+}
+
+/* ============ Ranking ============ */
+const Rank=(function(){
+  let db=null, list=[], mode="loading", filtro="Geral", periodo="semana", meuId=null, souDono=false, unsub=null;
+  const local=()=>{try{return JSON.parse(localStorage.getItem("rb-rank")||"[]");}catch(_){return [];}};
+  const setLocal=a=>{try{localStorage.setItem("rb-rank",JSON.stringify(a.slice(0,100)));}catch(_){}};
+  async function init(){
+    const c=window.claude;
+    if(c&&c.use){
+      try{ db=await c.use("db"); }catch(_){ db=null; }
+      try{ const u=await c.use("user"); if(u) souDono=(await u.isOwner())===true; }catch(_){}
+    }
+    if(!db){ mode="local"; list=local(); render(); return; }
+    mode="db";
+    unsub=db.collection("ranking").orderBy("pts","desc").limit(300).onSnapshot(s=>{ list=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>typeof r.pts==="number"&&r.nome); render(); },
+      e=>{ if(e&&e.code==="revoked"){ db=null; mode="local"; list=local(); render(); } });
+  }
+  async function save(r){
+    const doc={nome:String(r.nome).slice(0,16),turma:r.turma,pts:r.pts,ok:r.ok,tempo:r.tempo,seq:r.seq,t:Date.now()};
+    if(mode==="db"&&db){
+      try{ const ref=await db.collection("ranking").add(doc); meuId=ref.id; render(); return {msg:"Resultado salvo no ranking da escola."}; }
+      catch(e){ if(e&&e.code==="invalid_argument") return {msg:"Seu acesso é só de visualização, então o resultado não entrou no ranking."}; return {msg:"Não foi possível salvar agora. Seu resultado ficou só neste aparelho."}; }
+    }
+    const a=local(); const id="l"+Date.now(); a.push({id,...doc}); a.sort((x,y)=>y.pts-x.pts); setLocal(a); list=a; meuId=id; render();
+    return {msg:"Resultado salvo no ranking deste aparelho."};
+  }
+  function ordenar(a){ return [...a].sort((x,y)=>y.pts-x.pts || y.ok-x.ok || x.tempo-y.tempo || x.t-y.t); }
+  function render(){
+    const box=$("#rank"); box.replaceChildren();
+    const since = periodo==="semana" ? Date.now()-7*86400000 : 0;
+    let arr=list.filter(r=>(r.t||0)>=since && (filtro==="Geral"||r.turma===filtro));
+    // melhor resultado por apelido+turma
+    const best={}; for(const r of arr){ const k=(r.nome||"").toLowerCase()+"|"+r.turma; if(!best[k]||r.pts>best[k].pts) best[k]=r; }
+    arr=ordenar(Object.values(best));
+    const turmas=["Geral","1º ano","2º ano","3º ano","Professor(a)","Visitante"];
+    box.append(el("div",{class:"rank-head"}, el("div",null, el("span",{class:"eyebrow",text:mode==="db"?"Ranking da escola":"Ranking deste aparelho"}), el("h3",{style:"font-size:1.5rem",text:"Pódio"})),
+      el("div",{style:"display:flex;gap:6px"}, ["semana","geral"].map(p=>el("button",{class:"chip","aria-pressed":String(periodo===p),text:p==="semana"?"7 dias":"Sempre",onclick:()=>{periodo=p;render();}})))));
+    box.append(el("div",{style:"display:flex;gap:6px;flex-wrap:wrap"}, turmas.map(t=>el("button",{class:"chip","aria-pressed":String(filtro===t),text:t,onclick:()=>{filtro=t;render();}}))));
+    const top=[arr[1],arr[0],arr[2]], cls=["p2","p1","p3"], num=[2,1,3];
+    box.append(el("div",{class:"podium"}, top.map((r,i)=>el("div",{class:`pod ${cls[i]}${r?"":" empty"}`},
+      el("span",{class:"av",text:r?(r.nome[0]||"?").toUpperCase():"–"}), el("span",{class:"nm",text:r?r.nome:"Vago"}), el("span",{class:"pt",text:r?`${r.pts.toLocaleString("pt-BR")} pts`:""}), el("div",{class:"blk",text:String(num[i])})))));
+    const rest=arr.slice(3,12);
+    const ol=el("ol",{class:"rlist",start:"4"});
+    rest.forEach((r,i)=>ol.append(el("li",{class:r.id===meuId?"me":null,style:`--i:${i}`}, el("span",{class:"pos",text:`${i+4}º`}),
+      el("span",{class:"who"}, el("b",{text:r.nome}), el("span",{text:`${r.turma} · ${r.ok}/10 · 🔥${r.seq||0}`})),
+      el("span",{class:"pts"}, r.pts.toLocaleString("pt-BR"), el("small",{text:`${r.tempo}s`}), souDono&&mode==="db"?el("button",{class:"del",onclick:()=>db.doc("ranking/"+r.id).delete().catch(()=>toast("Não foi possível remover."))},"remover"):null))));
+    if(rest.length) box.append(ol);
+    if(!arr.length) box.append(el("p",{class:"muted",text:"Ninguém jogou neste filtro ainda. Seja o primeiro!"}));
+    const pos=arr.findIndex(r=>r.id===meuId);
+    if(pos>=0) box.append(el("p",{style:"font-weight:700",text:`Sua posição: ${pos+1}º de ${arr.length}`}));
+    if(souDono&&mode==="db"&&arr.slice(0,3).length) box.append(el("p",{class:"muted",style:"font-size:.8rem",text:"Como dono da página, você pode remover apelidos inadequados na lista."}));
+    box.append(el("p",{class:"muted",style:"font-size:.8rem",text:"Empate: vence quem acertou mais e depois quem foi mais rápido. Conta o melhor resultado de cada apelido."}));
+  }
+  init();
+  return {save,render};
+})();
+
+/* ============ Início ============ */
+quizIntro();
+go((location.hash||"").slice(1)||"inicio");
+})();
+</script>
+
+</body></html>

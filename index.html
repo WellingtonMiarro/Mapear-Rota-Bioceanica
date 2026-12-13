@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rota Bioceânica - Mapeamento Interativo</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <i class="fas fa-globe-americas fa-spin"></i>
+            <h2>Carregando Rota Bioceânica...</h2>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-route"></i>
+                <h1>Rota Bioceânica</h1>
+            </div>
+            <nav class="main-nav">
+                <button class="nav-btn active" data-section="mapa">
+                    <i class="fas fa-map"></i>
+                    <span>Mapa</span>
+                </button>
+                <button class="nav-btn" data-section="sobre">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Sobre</span>
+                </button>
+                <button class="nav-btn" data-section="dados">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dados</span>
+                </button>
+                <button class="nav-btn" data-section="educativo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Educativo</span>
+                </button>
+            </nav>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+        <!-- Seção Mapa -->
+        <section id="mapa-section" class="content-section active">
+            <div class="map-controls">
+                <div class="control-group">
+                    <button class="control-btn" id="locateBtn" title="Minha Localização">
+                        <i class="fas fa-location-crosshairs"></i>
+                    </button>
+                    <button class="control-btn" id="fullRouteBtn" title="Ver Rota Completa">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                    <button class="control-btn" id="filterBtn" title="Filtros">
+                        <i class="fas fa-filter"></i>
+                    </button>
+                </div>
+                
+                <div class="filter-panel" id="filterPanel">
+                    <h3>Filtrar Pontos</h3>
+                    <label>
+                        <input type="checkbox" class="filter-checkbox" value="cidade" checked>
+                        <i class="fas fa-city"></i> Cidades
+                    </label>
+                    <label>
+                        <input type="checkbox" class="filter-checkbox" value="porto" checked>
+                        <i class="fas fa-ship"></i> Portos
+                    </label>
+                    <label>
+                        <input type="checkbox" class="filter-checkbox" value="fronteira" checked>
+                        <i class="fas fa-flag"></i> Fronteiras
+                    </label>
+                    <label>
+                        <input type="checkbox" class="filter-checkbox" value="ambiental" checked>
+                        <i class="fas fa-leaf"></i> Pontos Ambientais
+                    </label>
+                    <label>
+                        <input type="checkbox" class="filter-checkbox" value="logistica" checked>
+                        <i class="fas fa-warehouse"></i> Logística
+                    </label>
+                </div>
+            </div>
+
+            <div id="map"></div>
+
+            <!-- Info Panel -->
+            <div class="info-panel" id="infoPanel">
+                <button class="close-btn" id="closeInfoPanel">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div id="infoPanelContent">
+                    <h2>Bem-vindo ao Mapa da Rota Bioceânica!</h2>
+                    <p>Clique nos marcadores para explorar pontos estratégicos ao longo da rota.</p>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <i class="fas fa-road"></i>
+                    <div>
+                        <span class="stat-value">2,396 km</span>
+                        <span class="stat-label">Extensão Total</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-flag"></i>
+                    <div>
+                        <span class="stat-value">4</span>
+                        <span class="stat-label">Países</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-city"></i>
+                    <div>
+                        <span class="stat-value" id="cityCount">0</span>
+                        <span class="stat-label">Cidades</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Sobre -->
+        <section id="sobre-section" class="content-section">
+            <div class="section-content">
+                <h2><i class="fas fa-info-circle"></i> O que é a Rota Bioceânica?</h2>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Definição</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>A <strong>Rota Bioceânica</strong> é um corredor rodoviário internacional que conecta o Oceano Atlântico ao Oceano Pacífico, atravessando quatro países sul-americanos: Brasil, Paraguai, Argentina e Chile.</p>
+                        <p>Com aproximadamente <strong>2.396 km de extensão</strong>, esta rota estratégica tem potencial para transformar o comércio internacional na América do Sul.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Trajeto Principal</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker brasil"></div>
+                                <div class="timeline-content">
+                                    <h4><i class="fas fa-flag"></i> Brasil</h4>
+                                    <p>Campo Grande (MS) → Porto Murtinho (MS)</p>
+                                    <span class="badge">Ponto de Partida</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker paraguai"></div>
+                                <div class="timeline-content">
+                                    <h4><i class="fas fa-flag"></i> Paraguai</h4>
+                                    <p>Carmelo Peralta → Mariscal Estigarribia</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker argentina"></div>
+                                <div class="timeline-content">
+                                    <h4><i class="fas fa-flag"></i> Argentina</h4>
+                                    <p>Misión La Paz → Jama</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker chile"></div>
+                                <div class="timeline-content">
+                                    <h4><i class="fas fa-flag"></i> Chile</h4>
+                                    <p>Jama → Portos do Pacífico</p>
+                                    <span class="badge">Destino Final</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-dollar-sign"></i> Impacto Econômico</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check"></i> Redução de custos logísticos em até 30%</li>
+                                <li><i class="fas fa-check"></i> Acesso direto aos mercados asiáticos</li>
+                                <li><i class="fas fa-check"></i> Desenvolvimento regional</li>
+                                <li><i class="fas fa-check"></i> Criação de empregos</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-people-group"></i> Impacto Social</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check"></i> Integração cultural</li>
+                                <li><i class="fas fa-check"></i> Turismo sustentável</li>
+                                <li><i class="fas fa-check"></i> Desenvolvimento de comunidades</li>
+                                <li><i class="fas fa-check"></i> Intercâmbio educacional</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-leaf"></i> Impacto Ambiental</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul class="feature-list">
+                                <li><i class="fas fa-exclamation-triangle"></i> Atravessa biomas sensíveis</li>
+                                <li><i class="fas fa-exclamation-triangle"></i> Necessita de monitoramento</li>
+                                <li><i class="fas fa-check"></i> Projetos de compensação</li>
+                                <li><i class="fas fa-check"></i> Áreas de preservação</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Dados -->
+        <section id="dados-section" class="content-section">
+            <div class="section-content">
+                <h2><i class="fas fa-chart-line"></i> Dados e Estatísticas</h2>
+
+                <div class="cards-grid">
+                    <div class="card stat-card">
+                        <div class="stat-icon brasil">
+                            <i class="fas fa-road"></i>
+                        </div>
+                        <h3>Distâncias</h3>
+                        <div class="stat-details">
+                            <p><strong>Brasil:</strong> 586 km</p>
+                            <p><strong>Paraguai:</strong> 743 km</p>
+                            <p><strong>Argentina:</strong> 817 km</p>
+                            <p><strong>Chile:</strong> 250 km</p>
+                        </div>
+                    </div>
+
+                    <div class="card stat-card">
+                        <div class="stat-icon paraguai">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Tempo de Viagem</h3>
+                        <div class="stat-details">
+                            <p><strong>Rota atual:</strong> ~45 dias</p>
+                            <p><strong>Rota Bioceânica:</strong> ~10 dias</p>
+                            <p class="highlight">Redução de 78%</p>
+                        </div>
+                    </div>
+
+                    <div class="card stat-card">
+                        <div class="stat-icon argentina">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h3>Carga Estimada</h3>
+                        <div class="stat-details">
+                            <p><strong>Capacidade:</strong> 5 milhões ton/ano</p>
+                            <p><strong>Principais produtos:</strong></p>
+                            <p>Grãos, carne, minerais</p>
+                        </div>
+                    </div>
+
+                    <div class="card stat-card">
+                        <div class="stat-icon chile">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <h3>Economia</h3>
+                        <div class="stat-details">
+                            <p><strong>Investimento:</strong> US$ 600 milhões</p>
+                            <p><strong>Economia prevista:</strong> 30% em custos</p>
+                            <p><strong>PIB regional:</strong> +15%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Principais Produtos Transportados</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="products-grid">
+                            <div class="product-item">
+                                <i class="fas fa-seedling"></i>
+                                <span>Grãos (Soja, Milho)</span>
+                            </div>
+                            <div class="product-item">
+                                <i class="fas fa-drumstick-bite"></i>
+                                <span>Carne Bovina</span>
+                            </div>
+                            <div class="product-item">
+                                <i class="fas fa-gem"></i>
+                                <span>Minérios</span>
+                            </div>
+                            <div class="product-item">
+                                <i class="fas fa-industry"></i>
+                                <span>Manufaturados</span>
+                            </div>
+                            <div class="product-item">
+                                <i class="fas fa-oil-can"></i>
+                                <span>Combustíveis</span>
+                            </div>
+                            <div class="product-item">
+                                <i class="fas fa-box"></i>
+                                <span>Produtos Diversos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Biomas Atravessados</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="biomes-list">
+                            <div class="biome-item">
+                                <div class="biome-icon pantanal">🌿</div>
+                                <div>
+                                    <h4>Pantanal</h4>
+                                    <p>Maior planície alagável do mundo - Área sensível</p>
+                                </div>
+                            </div>
+                            <div class="biome-item">
+                                <div class="biome-icon chaco">🌳</div>
+                                <div>
+                                    <h4>Gran Chaco</h4>
+                                    <p>Floresta seca e savanas - Biodiversidade única</p>
+                                </div>
+                            </div>
+                            <div class="biome-item">
+                                <div class="biome-icon cerrado">🌾</div>
+                                <div>
+                                    <h4>Cerrado</h4>
+                                    <p>Savana brasileira - Nascentes importantes</p>
+                                </div>
+                            </div>
+                            <div class="biome-item">
+                                <div class="biome-icon andes">⛰️</div>
+                                <div>
+                                    <h4>Cordilheira dos Andes</h4>
+                                    <p>Região montanhosa - Desafios técnicos</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Educativo -->
+        <section id="educativo-section" class="content-section">
+            <div class="section-content">
+                <h2><i class="fas fa-graduation-cap"></i> Conteúdo Educativo</h2>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Vídeos Educativos</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="videos-grid">
+                            <div class="video-card">
+                                <div class="video-thumbnail">
+                                    <i class="fas fa-play-circle"></i>
+                                </div>
+                                <h4>O que é a Rota Bioceânica?</h4>
+                                <p>Introdução ao projeto e sua importância</p>
+                            </div>
+                            <div class="video-card">
+                                <div class="video-thumbnail">
+                                    <i class="fas fa-play-circle"></i>
+                                </div>
+                                <h4>Impactos Econômicos</h4>
+                                <p>Como a rota transforma a economia regional</p>
+                            </div>
+                            <div class="video-card">
+                                <div class="video-thumbnail">
+                                    <i class="fas fa-play-circle"></i>
+                                </div>
+                                <h4>Preservação Ambiental</h4>
+                                <p>Desafios e soluções sustentáveis</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Perguntas Frequentes</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="faq-list">
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <i class="fas fa-question-circle"></i>
+                                    <span>Por que a rota é chamada de "Bioceânica"?</span>
+                                    <i class="fas fa-chevron-down toggle-icon"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>O nome "Bioceânica" vem da união de "Bi" (dois) + "Oceânica" (oceanos), pois a rota conecta dois oceanos: o Atlântico e o Pacífico, através da América do Sul.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <i class="fas fa-question-circle"></i>
+                                    <span>Qual a diferença entre a rota atual e a Bioceânica?</span>
+                                    <i class="fas fa-chevron-down toggle-icon"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Atualmente, produtos brasileiros para a Ásia vão pelo Porto de Santos, descem até o Estreito de Magalhães e sobem ao Pacífico. A Rota Bioceânica corta direto pelo continente, reduzindo distância e tempo em mais de 70%.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <i class="fas fa-question-circle"></i>
+                                    <span>Quais os principais desafios da rota?</span>
+                                    <i class="fas fa-chevron-down toggle-icon"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Os principais desafios incluem: atravessar a Cordilheira dos Andes (4.700m de altitude), preservação ambiental do Pantanal e Gran Chaco, infraestrutura em regiões remotas e integração alfandegária entre 4 países.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <i class="fas fa-question-circle"></i>
+                                    <span>Como Mato Grosso do Sul se beneficia?</span>
+                                    <i class="fas fa-chevron-down toggle-icon"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>MS se torna um hub logístico estratégico, reduzindo custos de exportação do agronegócio, gerando empregos, atraindo investimentos e desenvolvendo cidades como Campo Grande e Porto Murtinho.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <i class="fas fa-question-circle"></i>
+                                    <span>A rota já está funcionando?</span>
+                                    <i class="fas fa-chevron-down toggle-icon"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Sim! A rota foi inaugurada em 2015 e está operacional. Porém, ainda passa por melhorias de infraestrutura, pavimentação e expansão de capacidade para aumentar o fluxo de mercadorias.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Glossário</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="glossary">
+                            <div class="glossary-item">
+                                <strong>Corredor Logístico:</strong>
+                                <p>Rota otimizada para transporte de mercadorias entre regiões.</p>
+                            </div>
+                            <div class="glossary-item">
+                                <strong>Hub:</strong>
+                                <p>Centro de distribuição e conexão de rotas comerciais.</p>
+                            </div>
+                            <div class="glossary-item">
+                                <strong>Integração Regional:</strong>
+                                <p>Cooperação entre países para desenvolvimento conjunto.</p>
+                            </div>
+                            <div class="glossary-item">
+                                <strong>Passo de Jama:</strong>
+                                <p>Passagem na Cordilheira dos Andes entre Argentina e Chile (4.200m).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Para Saber Mais</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="resources-list">
+                            <a href="#" class="resource-link">
+                                <i class="fas fa-file-pdf"></i>
+                                <span>Relatório Completo da Rota Bioceânica (PDF)</span>
+                            </a>
+                            <a href="#" class="resource-link">
+                                <i class="fas fa-globe"></i>
+                                <span>Site Oficial do Projeto</span>
+                            </a>
+                            <a href="#" class="resource-link">
+                                <i class="fas fa-newspaper"></i>
+                                <span>Notícias e Atualizações</span>
+                            </a>
+                            <a href="#" class="resource-link">
+                                <i class="fas fa-book"></i>
+                                <span>Estudos Acadêmicos</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Projeto Rota Bioceânica - Escola Estadual Waldemir Barros da Silva</p>
+            <p>Desenvolvido com geotecnologias modernas | Campo Grande, MS</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
